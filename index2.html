@@ -462,7 +462,7 @@
             position: relative;
             overflow: hidden;
             border-radius: 9999px;
-            background: #000;
+            background: rgba(255, 255, 255, 0.1); /* Acts as default border */
             padding: 1px;
             cursor: pointer;
             border: none;
@@ -471,22 +471,27 @@
         .btn-shimmer::before {
             content: '';
             position: absolute;
-            top: -50%; left: -50%;
-            width: 200%; height: 200%;
+            top: 50%;
+            left: 50%;
+            /* Must be square and large enough to always cover the full pill shape */
+            width: 0;
+            height: 0;
+            padding: 150%; /* Creates a perfect square relative to the widest dimension */
             background: conic-gradient(from 0deg, transparent 0 340deg, #ffffff 360deg);
             animation: spin 2.5s linear infinite;
             opacity: 0;
             transition: opacity 0.6s;
+            transform: translate(-50%, -50%);
         }
 
-        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
 
         .btn-shimmer:hover::before { opacity: 1; }
 
         .btn-shimmer-inner {
             position: relative;
             z-index: 10;
-            background: rgba(255, 255, 255, 0.06);
+            background: #0a0a0a; /* Solid color to completely hide the light inside */
             border-radius: 9999px;
             height: 100%; width: 100%;
             display: flex;
@@ -501,12 +506,10 @@
             color: white;
             padding: 1rem 2.5rem;
             transition: all 0.4s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .btn-shimmer:hover .btn-shimmer-inner {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.2);
+            background: #141414;
         }
 
         .btn-shimmer .btn-icon {
