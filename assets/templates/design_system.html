@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System - Gaviões Premium</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Teko:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deep: '#050505',
+                        systemPrimary: '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        teko: ['Teko', 'sans-serif'],
+                        geist: ['Geist', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- UIKit -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.24/dist/css/uikit.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.24/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.24/dist/js/uikit-icons.min.js"></script>
+
+    <style>
+        :root {
+            --bg-deep: #050505;
+        }
+        
+        body {
+            background-color: var(--bg-deep);
+            color: #e5e5e5;
+            font-family: 'Inter', sans-serif;
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Transparent Lettering */
+        .text-transparent-stroke {
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.9);
+            text-shadow: 0 0 30px rgba(255,255,255,0.1);
+        }
+
+        .text-transparent-stroke-sm {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes animationIn {
+            0% { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+        }
+        .anim-on-scroll { animation-play-state: paused !important; opacity: 0; }
+        .anim-on-scroll.animate { animation-play-state: running !important; animation: animationIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        /* Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 35s linear infinite;
+        }
+
+        /* Buttons & Shimmers */
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+            border-radius: 9999px;
+            background: #000;
+            padding: 1px;
+        }
+        .btn-shimmer::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent 0 340deg, #ffffff 360deg);
+            animation: spin 2s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .btn-shimmer:hover::before { opacity: 1; }
+        .btn-shimmer-inner {
+            position: relative;
+            z-index: 10;
+            background: #000;
+            border-radius: 9999px;
+            height: 100%; width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        .btn-shimmer:hover .btn-shimmer-inner { background: #0a0a0a; }
+
+        /* Cards and Flashlight */
+        .glass-panel {
+            background: rgba(23, 23, 23, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .flashlight-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .flashlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0px;
+            background: radial-gradient(
+                600px circle at var(--mouse-x) var(--mouse-y),
+                rgba(255, 255, 255, 0.08),
+                transparent 40%
+            );
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .flashlight-card:hover::before { opacity: 1; }
+
+        /* General UI Adjustments for Dark Mode */
+        .uk-input, .uk-select, .uk-textarea {
+            background: rgba(255,255,255,0.03) !important;
+            border-color: rgba(255,255,255,0.1) !important;
+            color: #fff !important;
+        }
+        .uk-input:focus, .uk-select:focus, .uk-textarea:focus {
+            background: rgba(255,255,255,0.05) !important;
+            border-color: rgba(255,255,255,0.3) !important;
+        }
+    </style>
+</head>
+<body class="selection:bg-white/20 selection:text-white">
+
+    <!-- Fixed Glass Header -->
+    <header class="fixed top-0 left-0 right-0 z-[60] px-4 md:px-8 py-4 flex justify-between items-center bg-black/40 backdrop-blur-md border-b border-white/5">
+        <a href="#" class="text-xl md:text-2xl font-teko uppercase tracking-[0.2em] text-white">
+            <span class="text-transparent-stroke-sm">Gaviões</span> System
+        </a>
+        <nav class="hidden md:flex gap-8 items-center text-sm font-medium text-neutral-400">
+            <a href="#hero" class="hover:text-white transition-colors">Hero</a>
+            <a href="#typography" class="hover:text-white transition-colors">Typography</a>
+            <a href="#colors" class="hover:text-white transition-colors">Colors</a>
+            <a href="#components" class="hover:text-white transition-colors">Components</a>
+            <a href="#icons" class="hover:text-white transition-colors">Icons</a>
+        </nav>
+        <button class="btn-shimmer h-10 w-32 hidden md:block">
+            <span class="btn-shimmer-inner text-sm text-white font-medium">Download</span>
+        </button>
+        <!-- Mobile Menu Toggle -->
+        <button class="md:hidden text-white" uk-toggle="target: #offcanvas-nav">
+            <iconify-icon icon="solar:hamburger-menu-linear" class="text-2xl"></iconify-icon>
+        </button>
+    </header>
+
+    <!-- Mobile Offcanvas -->
+    <div id="offcanvas-nav" uk-offcanvas="overlay: true">
+        <div class="uk-offcanvas-bar bg-deep/95 backdrop-blur-md border-l border-white/10 flex flex-col justify-center">
+            <ul class="uk-nav uk-nav-primary uk-nav-center text-xl font-teko uppercase tracking-widest space-y-4">
+                <li><a href="#hero" uk-toggle>Hero</a></li>
+                <li><a href="#typography" uk-toggle>Typography</a></li>
+                <li><a href="#colors" uk-toggle>Colors</a></li>
+                <li><a href="#components" uk-toggle>Components</a></li>
+                <li><a href="#icons" uk-toggle>Icons</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 1. HERO DEMO FOLD -->
+    <section id="hero" class="relative w-full h-screen flex items-center justify-center overflow-hidden bg-[url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/6ea6d66c-a7a6-4548-9b3f-680a206078c3_1600w.webp')] bg-cover bg-center">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/70"></div>
+        
+        <!-- Glow effects -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[60vw] md:h-[60vw] bg-white opacity-[0.02] blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl">
+            <!-- Badge -->
+            <div class="anim-on-scroll delay-100 flex items-center justify-center gap-3 mb-6">
+                <div class="bg-white/5 border border-white/10 px-4 py-1.5 rounded-full backdrop-blur-md flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] font-mono text-neutral-300">Gaviões Experience</span>
+                </div>
+            </div>
+
+            <!-- Big Title -->
+            <h1 class="anim-on-scroll delay-200 text-6xl md:text-9xl font-semibold font-teko uppercase tracking-tighter leading-[0.9] flex flex-col">
+                <span class="text-white">Much More</span>
+                <span class="text-transparent-stroke mt-1 md:mt-2">Time For You</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="anim-on-scroll delay-300 mt-6 md:mt-8 text-sm md:text-lg text-neutral-400 font-light max-w-2xl mx-auto leading-relaxed">
+                A premium design system bridging the bold, transparent aesthetic of Academia Gaviões with the fluid, physical animation architecture of Gemini.
+            </p>
+
+            <!-- CTA -->
+            <div class="anim-on-scroll delay-400 mt-10 flex gap-4 justify-center">
+                <button class="btn-shimmer h-14 w-48 group">
+                    <span class="btn-shimmer-inner text-white gap-2 font-medium">
+                        Explore System
+                        <iconify-icon icon="solar:arrow-down-bold-duotone" class="text-xl transition-transform group-hover:translate-y-1"></iconify-icon>
+                    </span>
+                </button>
+            </div>
+            
+            <p class="anim-on-scroll delay-500 mt-16 text-xs text-neutral-500 font-mono tracking-widest uppercase flex items-center justify-center gap-2">
+                <iconify-icon icon="solar:mouse-minimalistic-broken" class="text-xl animate-bounce"></iconify-icon>
+                Scroll to discover
+            </p>
+        </div>
+    </section>
+
+    <!-- Infinite Marquee -->
+    <div class="w-full border-y border-white/5 bg-black/60 py-6 relative overflow-hidden backdrop-blur-md z-20">
+        <div class="absolute left-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-r from-deep to-transparent pointer-events-none"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-l from-deep to-transparent pointer-events-none"></div>
+        <div class="flex overflow-hidden w-full opacity-70">
+            <div class="flex animate-marquee whitespace-nowrap gap-12 items-center min-w-max">
+                <span class="text-2xl md:text-4xl font-teko uppercase tracking-widest text-transparent-stroke-sm">Gaviões Academy</span>
+                <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" class="text-xl text-white"></iconify-icon>
+                <span class="text-2xl md:text-4xl font-teko uppercase tracking-widest text-white">Premium Design</span>
+                <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" class="text-xl text-white"></iconify-icon>
+                <span class="text-2xl md:text-4xl font-teko uppercase tracking-widest text-transparent-stroke-sm">Fluid Motion</span>
+                <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" class="text-xl text-white"></iconify-icon>
+                <span class="text-2xl md:text-4xl font-teko uppercase tracking-widest text-white">Glassmorphism</span>
+                <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" class="text-xl text-white"></iconify-icon>
+                <!-- Duplicates for perfect loop -->
+                <span class="text-2xl md:text-4xl font-teko uppercase tracking-widest text-transparent-stroke-sm">Gaviões Academy</span>
+                <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" class="text-xl text-white"></iconify-icon>
+                <span class="text-2xl md:text-4xl font-teko uppercase tracking-widest text-white">Premium Design</span>
+                <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" class="text-xl text-white"></iconify-icon>
+                <span class="text-2xl md:text-4xl font-teko uppercase tracking-widest text-transparent-stroke-sm">Fluid Motion</span>
+                <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" class="text-xl text-white"></iconify-icon>
+                <span class="text-2xl md:text-4xl font-teko uppercase tracking-widest text-white">Glassmorphism</span>
+                <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" class="text-xl text-white"></iconify-icon>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DEMO CONTAINER -->
+    <main class="max-w-7xl mx-auto px-6 py-24 space-y-40">
+
+        <!-- 2. TYPOGRAPHY -->
+        <section id="typography" class="relative">
+            <div class="anim-on-scroll">
+                <span class="text-neutral-500 font-mono tracking-widest text-xs uppercase mb-2 block">Typography System</span>
+                <h2 class="text-5xl md:text-6xl font-teko text-white tracking-wide uppercase mb-12">Fonts & Scale</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Display Typography -->
+                <div class="glass-panel p-8 md:p-12 rounded-2xl anim-on-scroll delay-100">
+                    <div class="mb-8 border-b border-white/10 pb-4">
+                        <h3 class="text-sm font-geist text-white">Display Headings</h3>
+                        <p class="text-xs text-neutral-500 mt-1 font-mono">Font: Teko / Base Weight: 500, 600</p>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <span class="block text-xs font-mono text-neutral-500 mb-2">h1 (text-7xl)</span>
+                            <h1 class="text-7xl font-teko font-semibold text-white uppercase leading-none tracking-tight">The quick brown</h1>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-mono text-neutral-500 mb-2">h2 (text-6xl)</span>
+                            <h2 class="text-6xl font-teko font-medium text-white uppercase leading-none tracking-tight">Fox jumps over</h2>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-mono text-neutral-500 mb-2">h3 (text-5xl)</span>
+                            <h3 class="text-5xl font-teko font-medium text-white uppercase leading-none tracking-tight">The lazy dog</h3>
+                        </div>
+                        <!-- Transparent Specific -->
+                        <div class="pt-6 border-t border-white/5">
+                            <span class="block text-xs font-mono text-neutral-500 mb-2">Transparent Stroke (.text-transparent-stroke)</span>
+                            <h2 class="text-5xl md:text-6xl font-teko font-semibold uppercase leading-none text-transparent-stroke">Outline Glow Variant</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Body Typography -->
+                <div class="glass-panel p-8 md:p-12 rounded-2xl anim-on-scroll delay-200">
+                    <div class="mb-8 border-b border-white/10 pb-4">
+                        <h3 class="text-sm font-geist text-white">Body Text</h3>
+                        <p class="text-xs text-neutral-500 mt-1 font-mono">Font: Inter / Base Weight: 300, 400</p>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <span class="block text-xs font-mono text-neutral-500 mb-2">body-lg (text-lg / light / text-neutral-300)</span>
+                            <p class="text-lg font-light text-neutral-300 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim.</p>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-mono text-neutral-500 mb-2">body (text-base / regular / text-neutral-400)</span>
+                            <p class="text-base font-normal text-neutral-400 leading-relaxed">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-mono text-neutral-500 mb-2">body-sm (text-sm / medium / text-neutral-500)</span>
+                            <p class="text-sm font-medium text-neutral-500 leading-relaxed">Sunt in culpa qui officia deserunt mollit anim id est laborum. Perfecto proin velit egestas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. COLORS -->
+        <section id="colors" class="relative">
+            <div class="anim-on-scroll">
+                <span class="text-neutral-500 font-mono tracking-widest text-xs uppercase mb-2 block">Color Palette</span>
+                <h2 class="text-5xl md:text-6xl font-teko text-white tracking-wide uppercase mb-12">Core Colors</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Color Cards -->
+                <div class="flashlight-card glass-panel p-6 rounded-2xl anim-on-scroll delay-100" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-full h-32 rounded-xl bg-[#ffffff] mb-6 shadow-[0_0_20px_rgba(255,255,255,0.4)]"></div>
+                    <h4 class="font-geist font-medium text-white">Primary Glow</h4>
+                    <p class="text-xs font-mono text-neutral-400 mt-1">#FFFFFF</p>
+                    <p class="text-xs text-neutral-500 mt-3 font-light">Main text, highlights, strokes, accents.</p>
+                </div>
+                
+                <div class="flashlight-card glass-panel p-6 rounded-2xl anim-on-scroll delay-200" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-full h-32 rounded-xl bg-[#050505] border border-white/10 mb-6"></div>
+                    <h4 class="font-geist font-medium text-white">Deep Background</h4>
+                    <p class="text-xs font-mono text-neutral-400 mt-1">#050505</p>
+                    <p class="text-xs text-neutral-500 mt-3 font-light">Global background color. Void equivalent.</p>
+                </div>
+                
+                <div class="flashlight-card glass-panel p-6 rounded-2xl anim-on-scroll delay-300" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-full h-32 rounded-xl bg-[#171717] opacity-80 mb-6 border border-white/5"></div>
+                    <h4 class="font-geist font-medium text-white">Glass Surface</h4>
+                    <p class="text-xs font-mono text-neutral-400 mt-1">rgba(23, 23, 23, 0.5)</p>
+                    <p class="text-xs text-neutral-500 mt-3 font-light">Cards, panels, modal dialogs, navbars.</p>
+                </div>
+                
+                <div class="flashlight-card glass-panel p-6 rounded-2xl anim-on-scroll delay-400" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-full h-32 rounded-xl bg-[#262626] border border-white/5 mb-6"></div>
+                    <h4 class="font-geist font-medium text-white">Neutral Accents</h4>
+                    <p class="text-xs font-mono text-neutral-400 mt-1">#262626</p>
+                    <p class="text-xs text-neutral-500 mt-3 font-light">Borders, hover states, inactive items.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. UI COMPONENTS -->
+        <section id="components" class="relative">
+            <div class="anim-on-scroll">
+                <span class="text-neutral-500 font-mono tracking-widest text-xs uppercase mb-2 block">Interactive Components</span>
+                <h2 class="text-5xl md:text-6xl font-teko text-white tracking-wide uppercase mb-12">UI Elements</h2>
+            </div>
+            
+            <div class="space-y-12">
+                
+                <!-- Cards Demo -->
+                <div class="anim-on-scroll delay-100">
+                    <h3 class="text-sm font-geist text-white mb-6 border-b border-white/10 pb-2">1. Animated Cards (Flashlight Reveal)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        <div class="flashlight-card glass-panel rounded-2xl h-80 p-8 flex flex-col justify-end group transition-all duration-300" onmousemove="updateFlashlight(event, this)">
+                            <div class="absolute top-8 left-8 p-4 rounded-xl bg-white/5 border border-white/10 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500">
+                                <iconify-icon icon="solar:dumbbell-large-bold-duotone" class="text-4xl text-white"></iconify-icon>
+                            </div>
+                            <h3 class="text-3xl font-teko uppercase text-white mb-2 leading-none">Weight Training</h3>
+                            <p class="text-sm text-neutral-400 font-light leading-relaxed transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                                Access state-of-the-art facilities 24 hours a day. Train on your own schedule.
+                            </p>
+                        </div>
+                        
+                        <div class="flashlight-card glass-panel rounded-2xl h-80 p-8 flex flex-col justify-end group transition-all duration-300" onmousemove="updateFlashlight(event, this)">
+                            <div class="absolute top-8 left-8 p-4 rounded-xl bg-white/5 border border-white/10 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
+                                <iconify-icon icon="solar:heart-pulse-bold-duotone" class="text-4xl text-white"></iconify-icon>
+                            </div>
+                            <h3 class="text-3xl font-teko uppercase text-white mb-2 leading-none">Cross Training</h3>
+                            <p class="text-sm text-neutral-400 font-light leading-relaxed transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                                High intensity training designed to push your limits and maximize stamina.
+                            </p>
+                        </div>
+
+                        <div class="flashlight-card glass-panel rounded-2xl h-80 p-8 flex flex-col justify-end group transition-all duration-300" onmousemove="updateFlashlight(event, this)">
+                            <div class="absolute top-8 left-8 p-4 rounded-xl bg-white/5 border border-white/10 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500">
+                                <iconify-icon icon="solar:lotus-bold-duotone" class="text-4xl text-white"></iconify-icon>
+                            </div>
+                            <h3 class="text-3xl font-teko uppercase text-white mb-2 leading-none">Body & Mind</h3>
+                            <p class="text-sm text-neutral-400 font-light leading-relaxed transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                                Pilates, yoga, and relaxation techniques for complete wellness and balance.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Buttons & Modals -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 pt-6">
+                    
+                    <div class="anim-on-scroll delay-200">
+                        <h3 class="text-sm font-geist text-white mb-6 border-b border-white/10 pb-2">2. Buttons & Actions</h3>
+                        <div class="glass-panel p-10 rounded-2xl flex flex-col gap-8">
+                            
+                            <!-- Shimmer Beam Primary -->
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-neutral-500 font-mono">Beam Effect (.btn-shimmer)</span>
+                                <button class="btn-shimmer h-12 w-40 group">
+                                    <span class="btn-shimmer-inner text-white font-medium text-sm gap-2">
+                                        Primary Action
+                                    </span>
+                                </button>
+                            </div>
+
+                            <!-- Secondary Glass -->
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-neutral-500 font-mono">Secondary / Filter</span>
+                                <button class="uk-button uk-button-default bg-white/5 border border-white/10 text-white rounded-full h-12 px-6 hover:bg-white hover:text-black hover:border-white transition-all duration-300 font-medium capitalize">
+                                    Secondary Button
+                                </button>
+                            </div>
+
+                            <!-- Text Link -->
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="text-sm text-neutral-500 font-mono">Text Link with Arrow</span>
+                                <a href="#" class="text-neutral-400 hover:text-white font-medium flex items-center gap-2 group transition-colors">
+                                    <span class="border-b border-transparent group-hover:border-white pb-1 transition-colors">Learn more</span>
+                                    <iconify-icon icon="solar:arrow-right-up-linear" class="text-lg group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></iconify-icon>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="anim-on-scroll delay-300">
+                        <h3 class="text-sm font-geist text-white mb-6 border-b border-white/10 pb-2">3. Badges, Tooltips & Modals</h3>
+                        <div class="glass-panel p-10 rounded-2xl h-full flex flex-col justify-center gap-8 items-start">
+                            
+                            <div class="flex gap-4">
+                                <span class="uk-badge bg-white text-black px-3 py-1 font-medium text-xs rounded-md">NEW</span>
+                                <span class="uk-badge border border-white/20 bg-black text-white px-3 py-1 font-medium text-xs shadow-[0_0_10px_rgba(255,255,255,0.1)] rounded-md">24 HOURS</span>
+                                <span class="uk-badge border border-neutral-700 bg-neutral-900 text-neutral-400 px-3 py-1 font-medium text-xs rounded-md">OPTIONAL</span>
+                            </div>
+
+                            <button class="flex items-center gap-2 text-neutral-400 hover:text-white transition-colors text-sm" uk-tooltip="title: The flashlight effect is implemented via pure CSS variables tracking mouse position.; pos: right">
+                                <iconify-icon icon="solar:info-circle-bold-duotone" class="text-2xl"></iconify-icon>
+                                Hover for Tooltip
+                            </button>
+
+                            <button class="uk-button uk-button-default text-white border-white/30 rounded-lg h-10 w-full hover:border-white transition-colors" uk-toggle="target: #design-modal">
+                                Trigger Animated Modal
+                            </button>
+
+                            <!-- Modal Definition -->
+                            <div id="design-modal" uk-modal>
+                                <div class="uk-modal-dialog uk-modal-body glass-panel rounded-2xl border border-white/10 text-white shadow-2xl">
+                                    <button class="uk-modal-close-default text-white hover:text-gray-400" type="button" uk-close></button>
+                                    <h2 class="uk-modal-title text-4xl font-teko uppercase text-white tracking-wide">Subscribe Plan</h2>
+                                    <p class="text-neutral-400 font-light mt-4 text-sm leading-relaxed">
+                                        You are about to subscribe to the Gaviões Premium plan. This modal showcases the integration of UIkit's modal functionality wrapped in our custom Glass Panel aesthetics.
+                                    </p>
+                                    <div class="mt-10 flex justify-end gap-4">
+                                        <button class="uk-button uk-button-default uk-modal-close border-none text-neutral-400 hover:text-white font-medium capitalize h-10">Cancel</button>
+                                        <button class="btn-shimmer h-10 w-32">
+                                            <span class="btn-shimmer-inner text-white font-medium text-sm">Confirm</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Forms -->
+                <div class="anim-on-scroll delay-400 pt-6">
+                    <h3 class="text-sm font-geist text-white mb-6 border-b border-white/10 pb-2">4. Inputs and Forms</h3>
+                    <div class="glass-panel p-10 rounded-2xl max-w-3xl">
+                        <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="col-span-1 md:col-span-2">
+                                <label class="block text-xs font-mono uppercase tracking-widest text-neutral-500 mb-2">Full Name</label>
+                                <input type="text" class="uk-input rounded-xl h-12 text-sm px-4 focus:ring-1 focus:ring-white/20 transition-all" placeholder="Enter your full name">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs font-mono uppercase tracking-widest text-neutral-500 mb-2">Email Address</label>
+                                <input type="email" class="uk-input rounded-xl h-12 text-sm px-4 focus:ring-1 focus:ring-white/20 transition-all" placeholder="name@example.com">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs font-mono uppercase tracking-widest text-neutral-500 mb-2">Preferred Unit</label>
+                                <div class="relative">
+                                    <select class="uk-select rounded-xl h-12 text-sm px-4 appearance-none focus:ring-1 focus:ring-white/20 transition-all text-neutral-300">
+                                        <option>Alto de Santana 24h</option>
+                                        <option>Paulista 24h</option>
+                                        <option>Perdizes 24h</option>
+                                        <option>Vila Madalena 24h</option>
+                                    </select>
+                                    <iconify-icon icon="solar:alt-arrow-down-linear" class="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500"></iconify-icon>
+                                </div>
+                            </div>
+
+                            <div class="col-span-1 md:col-span-2">
+                                <label class="block text-xs font-mono uppercase tracking-widest text-neutral-500 mb-2">Message (Optional)</label>
+                                <textarea class="uk-textarea rounded-xl p-4 text-sm focus:ring-1 focus:ring-white/20 transition-all min-h-[100px]" placeholder="Tell us about your fitness goals..."></textarea>
+                            </div>
+
+                            <div class="col-span-1 md:col-span-2 mt-4 flex justify-end">
+                                <button type="button" class="btn-shimmer h-12 w-full md:w-48">
+                                    <span class="btn-shimmer-inner text-white font-medium gap-2">
+                                        Submit
+                                        <iconify-icon icon="solar:round-arrow-right-linear" class="text-xl"></iconify-icon>
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. ICONS -->
+        <section id="icons" class="relative">
+            <div class="anim-on-scroll">
+                <span class="text-neutral-500 font-mono tracking-widest text-xs uppercase mb-2 block">Iconography</span>
+                <h2 class="text-5xl md:text-6xl font-teko text-white tracking-wide uppercase mb-12">System Icons</h2>
+            </div>
+            
+            <div class="glass-panel p-10 md:p-14 rounded-2xl anim-on-scroll delay-100">
+                <p class="text-neutral-400 text-sm mb-10 font-mono">Utilizing "Solar Icons Duo-tone Bold" to match the premium, modern aesthetic of the new system.</p>
+                
+                <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-10 text-center">
+                    
+                    <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors hover:scale-110 transform duration-300 group">
+                        <iconify-icon icon="solar:home-smile-bold-duotone" class="text-4xl drop-shadow-[0_0_10px_rgba(255,255,255,0)] group-hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transition-all"></iconify-icon>
+                        <span class="text-[10px] font-mono">Home</span>
+                    </div>
+                    
+                    <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors hover:scale-110 transform duration-300 group">
+                        <iconify-icon icon="solar:dumbbell-large-bold-duotone" class="text-4xl drop-shadow-[0_0_10px_rgba(255,255,255,0)] group-hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transition-all"></iconify-icon>
+                        <span class="text-[10px] font-mono">Gym</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors hover:scale-110 transform duration-300 group">
+                        <iconify-icon icon="solar:user-bold-duotone" class="text-4xl drop-shadow-[0_0_10px_rgba(255,255,255,0)] group-hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transition-all"></iconify-icon>
+                        <span class="text-[10px] font-mono">User</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors hover:scale-110 transform duration-300 group">
+                        <iconify-icon icon="solar:map-point-bold-duotone" class="text-4xl drop-shadow-[0_0_10px_rgba(255,255,255,0)] group-hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transition-all"></iconify-icon>
+                        <span class="text-[10px] font-mono">Location</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors hover:scale-110 transform duration-300 group">
+                        <iconify-icon icon="solar:calendar-bold-duotone" class="text-4xl drop-shadow-[0_0_10px_rgba(255,255,255,0)] group-hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transition-all"></iconify-icon>
+                        <span class="text-[10px] font-mono">Calendar</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors hover:scale-110 transform duration-300 group">
+                        <iconify-icon icon="solar:shield-check-bold-duotone" class="text-4xl drop-shadow-[0_0_10px_rgba(255,255,255,0)] group-hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transition-all"></iconify-icon>
+                        <span class="text-[10px] font-mono">Security</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors hover:scale-110 transform duration-300 group">
+                        <iconify-icon icon="solar:settings-bold-duotone" class="text-4xl drop-shadow-[0_0_10px_rgba(255,255,255,0)] group-hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transition-all"></iconify-icon>
+                        <span class="text-[10px] font-mono">Settings</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors hover:scale-110 transform duration-300 group">
+                        <iconify-icon icon="solar:wad-of-money-bold-duotone" class="text-4xl drop-shadow-[0_0_10px_rgba(255,255,255,0)] group-hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transition-all"></iconify-icon>
+                        <span class="text-[10px] font-mono">Plans</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full border-t border-white/5 bg-[#030303] pt-24 pb-12 mt-40">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="anim-on-scroll">
+                <h2 class="text-6xl md:text-8xl font-teko uppercase text-white mb-6">Built To Perform</h2>
+                <p class="font-light text-neutral-400 text-sm md:text-base max-w-lg mx-auto mb-12">
+                    A culmination of high-end aesthetics, physics-based interactions, and uncompromising code quality tailored for Academia Gaviões.
+                </p>
+                <div class="flex justify-center">
+                    <button class="btn-shimmer h-14 w-48 group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                        <span class="btn-shimmer-inner text-white font-medium text-sm gap-2">
+                            Back To Top
+                            <iconify-icon icon="solar:alt-arrow-up-linear" class="text-xl group-hover:-translate-y-1 transition-transform"></iconify-icon>
+                        </span>
+                    </button>
+                </div>
+                
+                <div class="mt-24 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-neutral-600">
+                    <p>&copy; 2026 Gaviões Premium Design System</p>
+                    <p>Designed intelligently.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTION SCRIPTS -->
+    <script>
+        // Hover Flashlight Tracker
+        function updateFlashlight(e, el) {
+            const rect = el.getBoundingClientRect();
+            el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        }
+
+        // Scroll Reveal Animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("animate");
+                        observer.unobserve(entry.target); // Run once
+                    }
+                });
+            }, { 
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            document.querySelectorAll(".anim-on-scroll").forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

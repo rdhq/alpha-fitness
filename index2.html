@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Fitness — Supere Seus Limites</title>
+    <meta name="description" content="Alpha Fitness: A academia do seu bairro com estrutura completa, treinos de alta performance e ambiente motivador para você alcançar seus objetivos.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Teko:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <style>
+        /* =====================================================
+           ALPHA FITNESS — DESIGN TOKENS
+           Following design_system.html language
+           ===================================================== */
+        :root {
+            --bg-deep: #050505;
+            --bg-surface: #0a0a0a;
+            --color-primary: #ffffff;
+            --color-accent: rgba(255, 255, 255, 0.9);
+            --color-muted: #a3a3a3;
+            --color-dim: #525252;
+            --font-display: 'Teko', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'Geist', 'SF Mono', monospace;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* =====================================================
+           RESET & BASE
+           ===================================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #e5e5e5;
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        ::selection {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* =====================================================
+           TRANSPARENT STROKE LETTERING (from design_system)
+           ===================================================== */
+        .text-transparent-stroke {
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.08);
+        }
+
+        .text-transparent-stroke-thin {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+        }
+
+        /* =====================================================
+           NAVIGATION
+           ===================================================== */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.5s var(--ease-out-expo);
+        }
+
+        .nav-bar.scrolled {
+            background: rgba(0, 0, 0, 0.7);
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-logo .alpha-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            transition: all 0.4s ease;
+        }
+
+        .nav-logo:hover .alpha-mark {
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: white;
+            transition: width 0.3s var(--ease-out-expo);
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Nav CTA Button */
+        .nav-cta {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: black;
+            background: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .nav-cta:hover {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* =====================================================
+           HERO — SCROLL-DRIVEN VIDEO SECTION
+           ===================================================== */
+        .hero-wrapper {
+            position: relative;
+            height: 400vh; /* Scroll distance for video scrubbing */
+        }
+
+        .hero-sticky {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Video Layer */
+        .hero-video-container {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0; /* Hidden — canvas renders the frames */
+            pointer-events: none;
+        }
+
+        .hero-canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Cinematic Overlays */
+        .hero-overlay-gradient {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                /* Bottom fade for content legibility */
+                linear-gradient(to top, 
+                    rgba(5, 5, 5, 1) 0%,
+                    rgba(5, 5, 5, 0.85) 8%,
+                    rgba(5, 5, 5, 0.5) 20%,
+                    transparent 45%
+                ),
+                /* Top vignette */
+                linear-gradient(to bottom, 
+                    rgba(5, 5, 5, 0.6) 0%,
+                    transparent 30%
+                ),
+                /* Lateral vignette */
+                radial-gradient(ellipse at center, 
+                    transparent 40%, 
+                    rgba(5, 5, 5, 0.7) 100%
+                );
+            pointer-events: none;
+        }
+
+        /* Film Grain Overlay */
+        .hero-grain {
+            position: absolute;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            z-index: 3;
+            opacity: 0.035;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            animation: grainShift 0.5s steps(10) infinite;
+        }
+
+        @keyframes grainShift {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 35%); }
+            90% { transform: translate(-10%, 10%); }
+        }
+
+        /* Ambient Light Effects */
+        .hero-light-accent {
+            position: absolute;
+            z-index: 2;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .hero-light-accent.top-right {
+            top: -10%;
+            right: -5%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.04), transparent 60%);
+        }
+
+        .hero-light-accent.bottom-left {
+            bottom: 10%;
+            left: -10%;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.03), transparent 60%);
+        }
+
+        /* =====================================================
+           HERO CONTENT
+           ===================================================== */
+        .hero-content {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0 4vw 8vh;
+        }
+
+        .hero-content-inner {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 4rem;
+            align-items: end;
+        }
+
+        /* Left content block */
+        .hero-text-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        /* Badge */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            width: fit-content;
+            margin-bottom: 2rem;
+            opacity: 0;
+        }
+
+        .hero-badge .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+            50% { opacity: 0.6; box-shadow: 0 0 0 6px rgba(255,255,255,0); }
+        }
+
+        .hero-badge span {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Headline */
+        .hero-headline {
+            font-family: var(--font-display);
+            font-weight: 600;
+            text-transform: uppercase;
+            line-height: 0.88;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+
+        .hero-headline .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-headline .line-inner {
+            display: block;
+            transform: translateY(110%);
+        }
+
+        .hero-headline .line-1 {
+            font-size: clamp(3.5rem, 10vw, 9rem);
+            color: white;
+        }
+
+        .hero-headline .line-2 {
+            font-size: clamp(3.5rem, 10vw, 9rem);
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+            text-shadow: 0 0 60px rgba(255, 255, 255, 0.06);
+        }
+
+        .hero-headline .line-3 {
+            font-size: clamp(2.5rem, 7vw, 6.5rem);
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+
+        /* Subtitle */
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.7;
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+        }
+
+        /* CTA */
+        .hero-cta-group {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            opacity: 0;
+        }
+
+        /* Shimmer Button (from design_system) */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+            border-radius: 9999px;
+            background: #000;
+            padding: 1px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-shimmer::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent 0 340deg, #ffffff 360deg);
+            animation: spin 2.5s linear infinite;
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .btn-shimmer:hover::before { opacity: 1; }
+
+        .btn-shimmer-inner {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 9999px;
+            height: 100%; width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: white;
+            padding: 1rem 2.5rem;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-shimmer:hover .btn-shimmer-inner {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-shimmer .btn-icon {
+            font-size: 1.1rem;
+            transition: transform 0.4s var(--ease-out-expo);
+        }
+
+        .btn-shimmer:hover .btn-icon {
+            transform: translateX(3px);
+        }
+
+        /* Secondary Link */
+        .hero-link {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .hero-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.5);
+            transition: width 0.4s var(--ease-out-expo);
+        }
+
+        .hero-link:hover {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .hero-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-link iconify-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .hero-link:hover iconify-icon {
+            transform: translate(2px, -2px);
+        }
+
+        /* Right side — stats / detail block */
+        .hero-side-block {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: flex-end;
+            text-align: right;
+            opacity: 0;
+            padding-bottom: 0.5rem;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .hero-stat-value {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: white;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-side-divider {
+            width: 40px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            opacity: 0;
+        }
+
+        .scroll-indicator-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-indicator-line::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, white, transparent);
+            animation: scrollLineMove 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollLineMove {
+            0% { top: -100%; }
+            100% { top: 100%; }
+        }
+
+        .scroll-indicator-text {
+            font-family: var(--font-mono);
+            font-size: 0.55rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.25);
+            writing-mode: vertical-lr;
+        }
+
+        /* =====================================================
+           VIDEO PROGRESS BAR
+           ===================================================== */
+        .video-progress {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .video-progress.visible {
+            opacity: 1;
+        }
+
+        .video-progress-track {
+            width: 2px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-progress-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 100px;
+            transition: height 0.1s linear;
+        }
+
+        .video-progress-label {
+            font-family: var(--font-mono);
+            font-size: 0.5rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.2);
+            writing-mode: vertical-lr;
+        }
+
+        /* =====================================================
+           MARQUEE (from design_system)
+           ===================================================== */
+        .marquee-section {
+            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .marquee-fade-left,
+        .marquee-fade-right {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 120px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .marquee-fade-left {
+            left: 0;
+            background: linear-gradient(to right, var(--bg-deep), transparent);
+        }
+
+        .marquee-fade-right {
+            right: 0;
+            background: linear-gradient(to left, var(--bg-deep), transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            overflow: hidden;
+            width: 100%;
+            opacity: 0.6;
+        }
+
+        .marquee-content {
+            display: flex;
+            white-space: nowrap;
+            gap: 3rem;
+            align-items: center;
+            min-width: max-content;
+            animation: marqueeMove 40s linear infinite;
+        }
+
+        @keyframes marqueeMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-text {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        .marquee-text.stroke {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .marquee-text.solid {
+            color: white;
+        }
+
+        .marquee-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        /* =====================================================
+           END SPACER (after hero, content continues)
+           ===================================================== */
+        .after-hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .after-hero-content {
+            text-align: center;
+            opacity: 0;
+        }
+
+        .after-hero-content h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .after-hero-content p {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+        @media (max-width: 1024px) {
+            .hero-content-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-side-block {
+                flex-direction: row;
+                align-items: center;
+                text-align: left;
+                gap: 2rem;
+            }
+
+            .hero-side-divider {
+                width: 1px;
+                height: 30px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                padding: 0.75rem 1.25rem;
+            }
+
+            .hero-content {
+                justify-content: center;
+                padding: 60px 5vw 3vh;
+            }
+
+            .hero-content-inner {
+                gap: 1.5rem;
+            }
+
+            .hero-badge {
+                margin-bottom: 0.75rem;
+            }
+
+            .hero-headline {
+                margin-bottom: 0.75rem;
+            }
+
+            .hero-subtitle {
+                margin-bottom: 1.25rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+
+            .hero-side-block {
+                flex-wrap: wrap;
+                gap: 1.25rem;
+            }
+
+            .hero-stat-value {
+                font-size: 1.75rem;
+            }
+
+            .hero-stat-label {
+                font-size: 0.55rem;
+            }
+
+            .video-progress {
+                right: 1rem;
+            }
+
+            .scroll-indicator {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content {
+                padding: 56px 5vw 2vh;
+            }
+
+            .hero-badge {
+                margin-bottom: 0.5rem;
+            }
+
+            .hero-badge span {
+                font-size: 0.55rem;
+            }
+
+            .hero-headline {
+                margin-bottom: 0.5rem;
+            }
+
+            .hero-headline .line-1,
+            .hero-headline .line-2 {
+                font-size: 2.75rem;
+            }
+
+            .hero-headline .line-3 {
+                font-size: 1.85rem;
+            }
+
+            .hero-subtitle {
+                margin-bottom: 1rem;
+                font-size: 0.8rem;
+                line-height: 1.6;
+            }
+
+            .btn-shimmer-inner {
+                padding: 0.8rem 2rem;
+                font-size: 0.7rem;
+            }
+
+            .hero-side-block {
+                gap: 1rem;
+            }
+
+            .hero-stat-value {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         NAVIGATION
+         ============================================ -->
+    <header class="nav-bar" id="navbar">
+        <a href="#" class="nav-logo">
+            <span class="alpha-mark">α</span>
+            Alpha Fitness
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Treinos</a></li>
+                <li><a href="#">Estrutura</a></li>
+                <li><a href="#">Planos</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+        </nav>
+        <button class="nav-cta">Matricule-se</button>
+    </header>
+
+    <!-- ============================================
+         HERO SECTION — Scroll-Driven Video
+         ============================================ -->
+    <section class="hero-wrapper" id="hero-wrapper">
+        <div class="hero-sticky" id="hero-sticky">
+
+            <!-- Image Sequence Canvas -->
+            <div class="hero-video-container">
+                <canvas class="hero-canvas" id="hero-canvas"></canvas>
+            </div>
+
+            <!-- Cinematic Overlays -->
+            <div class="hero-overlay-gradient"></div>
+            <div class="hero-grain"></div>
+
+            <!-- Ambient Light Accents -->
+            <div class="hero-light-accent top-right" id="light-tr"></div>
+            <div class="hero-light-accent bottom-left" id="light-bl"></div>
+
+            <!-- Hero Content -->
+            <div class="hero-content">
+                <div class="hero-content-inner">
+
+                    <!-- Left: Text Block -->
+                    <div class="hero-text-block">
+
+                        <!-- Badge -->
+                        <div class="hero-badge" id="hero-badge">
+                            <div class="pulse-dot"></div>
+                            <span>A Academia do Seu Bairro</span>
+                        </div>
+
+                        <!-- Headline with line-reveal animation -->
+                        <h1 class="hero-headline" id="hero-headline">
+                            <span class="line">
+                                <span class="line-inner line-1">Supere Seus</span>
+                            </span>
+                            <span class="line">
+                                <span class="line-inner line-2">Limites</span>
+                            </span>
+                            <span class="line">
+                                <span class="line-inner line-3">Alpha Fitness</span>
+                            </span>
+                        </h1>
+
+                        <!-- Subtitle -->
+                        <p class="hero-subtitle" id="hero-subtitle">
+                            Estrutura completa, profissionais qualificados e um ambiente feito
+                            para quem leva o treino a sério. Venha conhecer a Alpha Fitness.
+                        </p>
+
+                        <!-- CTA Group -->
+                        <div class="hero-cta-group" id="hero-cta">
+                            <button class="btn-shimmer">
+                                <span class="btn-shimmer-inner">
+                                    Comece Agora
+                                    <iconify-icon icon="solar:arrow-right-linear" class="btn-icon"></iconify-icon>
+                                </span>
+                            </button>
+                            <a href="#" class="hero-link">
+                                Ver Planos
+                                <iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Stats Block -->
+                    <div class="hero-side-block" id="hero-side">
+                        <div class="hero-stat">
+                            <span class="hero-stat-value">24/7</span>
+                            <span class="hero-stat-label">Sempre Aberto</span>
+                        </div>
+                        <div class="hero-side-divider"></div>
+                        <div class="hero-stat">
+                            <span class="hero-stat-value">500+</span>
+                            <span class="hero-stat-label">Alunos</span>
+                        </div>
+                        <div class="hero-side-divider"></div>
+                        <div class="hero-stat">
+                            <span class="hero-stat-value">Top</span>
+                            <span class="hero-stat-label">Profissionais</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator" id="scroll-indicator">
+                <div class="scroll-indicator-line"></div>
+                <span class="scroll-indicator-text">Role</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Video Progress Indicator -->
+    <div class="video-progress" id="video-progress">
+        <div class="video-progress-track">
+            <div class="video-progress-fill" id="video-progress-fill"></div>
+        </div>
+        <span class="video-progress-label">Video</span>
+    </div>
+
+    <!-- Marquee Divider -->
+    <div class="marquee-section">
+        <div class="marquee-fade-left"></div>
+        <div class="marquee-fade-right"></div>
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span class="marquee-text stroke">Alpha Fitness</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text solid">Performance</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text stroke">Disciplina</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text solid">Resultado</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text stroke">Sem Limites</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text solid">Evolução</span>
+                <div class="marquee-dot"></div>
+                <!-- Duplicate for seamless loop -->
+                <span class="marquee-text stroke">Alpha Fitness</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text solid">Performance</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text stroke">Disciplina</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text solid">Resultado</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text stroke">Sem Limites</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text solid">Evolução</span>
+                <div class="marquee-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- After Hero — Placeholder for rest of page -->
+    <section class="after-hero">
+        <div class="after-hero-content" id="after-hero-content">
+            <h2>A Jornada Continua</h2>
+            <p>Mais seções em breve</p>
+        </div>
+    </section>
+
+    <!-- Load the video sequence data -->
+    <script src="assets/frames.js"></script>
+
+    <!-- ============================================
+         SCRIPTS — GSAP + ScrollTrigger + Lenis
+         ============================================ -->
+    <script>
+        /* =================================================
+           LENIS SMOOTH SCROLL INITIALIZATION
+           ================================================= */
+        const lenis = new Lenis({
+            duration: 1.4,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 0.8,
+            touchMultiplier: 1.5,
+        });
+
+        // Connect Lenis to GSAP ScrollTrigger
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+
+        /* =================================================
+           STATIC JSON SEQUENCE CONSUMER (CORS-SAFE)
+           ================================================= */
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        const heroWrapper = document.getElementById('hero-wrapper');
+        const progressFill = document.getElementById('video-progress-fill');
+        const progressContainer = document.getElementById('video-progress');
+
+        const proxy = { frame: 0 };
+        const parsedImages = [];
+        let totalLoaded = 0;
+
+        function checkFramesFile() {
+            if (typeof VIDEO_FRAMES === 'undefined' || !VIDEO_FRAMES.length) {
+                // Show polite warning UI if frames.js is missing
+                const warning = document.createElement('div');
+                warning.style.cssText = "position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #050505; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center; padding: 20px;";
+                warning.innerHTML = `
+                    <h2 style="color: #ff5252; margin-bottom: 10px;">Missing assets/frames.js</h2>
+                    <p style="color: #ccc; max-width: 400px; line-height: 1.5;">To enable the cinematic scroll, please run the <b>extract_frames.html</b> tool first to generate the sequence file, and move it to the <b>assets</b> folder.</p>
+                `;
+                document.getElementById('hero-sticky').appendChild(warning);
+                return;
+            }
+
+            // frames.js loaded directly from memory!
+            const totalFrames = VIDEO_FRAMES.length - 1;
+            
+            // Rehydrate Base64 strings into actual Image objects for lightning-fast canvas rendering
+            for (let i = 0; i < VIDEO_FRAMES.length; i++) {
+                const img = new Image();
+                img.src = VIDEO_FRAMES[i];
+                
+                // When first image loads, size the canvas and draw it immediately
+                if (i === 0) {
+                    img.onload = () => {
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        
+                        // Start animations since visually ready
+                        initSequenceScroll(totalFrames);
+                        initHeroAnimations();
+                    };
+                }
+                parsedImages.push(img);
+            }
+        }
+
+        function initSequenceScroll(totalFrames) {
+            ScrollTrigger.create({
+                trigger: heroWrapper,
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 0.1, // Near instant mapping for frames
+                onUpdate: (self) => {
+                    const progress = self.progress;
+                    
+                    gsap.to(proxy, {
+                        frame: progress * totalFrames,
+                        duration: 0.2, // Tiny smooth catchup
+                        ease: 'power1.out',
+                        overwrite: 'auto'
+                    });
+
+                    if (progressFill) progressFill.style.height = `${progress * 100}%`;
+                    if (progress > 0.01 && progress < 0.99) {
+                        progressContainer.classList.add('visible');
+                    } else {
+                        progressContainer.classList.remove('visible');
+                    }
+                }
+            });
+
+            // Lean render loop
+            gsap.ticker.add(() => {
+                const currentIdx = Math.round(proxy.frame);
+                const img = parsedImages[Math.min(currentIdx, totalFrames)];
+                if (img && img.complete) {
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                }
+            });
+        }
+
+        // Initialize immediately
+        checkFramesFile();
+
+        /* =================================================
+           HERO CONTENT ANIMATIONS (GSAP)
+           ================================================= */
+        function initHeroAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const tl = gsap.timeline({
+                defaults: {
+                    ease: 'power4.out',
+                    duration: 1.2,
+                }
+            });
+
+            // Set initial states — blur + fade + offset
+            gsap.set('#hero-badge', { opacity: 0, y: 20, filter: 'blur(10px)' });
+            gsap.set('#hero-subtitle', { opacity: 0, y: 20, filter: 'blur(10px)' });
+            gsap.set('#hero-cta', { opacity: 0, y: 20, filter: 'blur(8px)' });
+            gsap.set('#hero-side', { opacity: 0, x: 30, filter: 'blur(8px)' });
+            gsap.set('#scroll-indicator', { opacity: 0, filter: 'blur(4px)' });
+            gsap.set('.hero-headline .line-inner', { filter: 'blur(12px)' });
+
+            // Stagger the line reveals with blur-in
+            tl.to('.hero-headline .line-inner', {
+                y: 0,
+                filter: 'blur(0px)',
+                duration: 1.4,
+                stagger: 0.12,
+                ease: 'power4.out',
+                delay: 0.3,
+            })
+            // Badge blur-in + fade-in
+            .to('#hero-badge', {
+                opacity: 1,
+                y: 0,
+                filter: 'blur(0px)',
+                duration: 0.8,
+                ease: 'power4.out',
+            }, '-=1.0')
+            // Subtitle blur-in
+            .to('#hero-subtitle', {
+                opacity: 1,
+                y: 0,
+                filter: 'blur(0px)',
+                duration: 0.8,
+                ease: 'power4.out',
+            }, '-=0.7')
+            // CTA group blur-in
+            .to('#hero-cta', {
+                opacity: 1,
+                y: 0,
+                filter: 'blur(0px)',
+                duration: 0.8,
+                ease: 'power4.out',
+            }, '-=0.6')
+            // Side stats blur-in
+            .to('#hero-side', {
+                opacity: 1,
+                x: 0,
+                filter: 'blur(0px)',
+                duration: 0.8,
+                ease: 'power4.out',
+            }, '-=0.6')
+            // Scroll indicator
+            .to('#scroll-indicator', {
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 0.6,
+            }, '-=0.4')
+            // Ambient lights
+            .to('.hero-light-accent', {
+                opacity: 1,
+                duration: 1.5,
+                stagger: 0.2,
+            }, '-=1.0');
+
+            // Parallax fade-out + blur-out on scroll (all hero elements)
+            ScrollTrigger.create({
+                trigger: heroWrapper,
+                start: 'top top',
+                end: '60% top',
+                scrub: 0.3,
+                onUpdate: (self) => {
+                    const p = self.progress;
+
+                    // Scroll indicator — disappears first
+                    gsap.set('#scroll-indicator', {
+                        opacity: Math.max(0, 1 - p * 3),
+                        filter: `blur(${p * 5}px)`,
+                    });
+
+                    // Badge — disappears fast with parallax up
+                    gsap.set('#hero-badge', {
+                        opacity: Math.max(0, 1 - p * 2),
+                        y: p * -30,
+                        filter: `blur(${Math.min(p * 2, 1) * 5}px)`,
+                    });
+
+                    // Headline — parallax up, blur out
+                    gsap.set('#hero-headline', {
+                        opacity: Math.max(0, 1 - p * 1.2),
+                        y: p * -50,
+                        filter: `blur(${Math.min(p * 1.2, 1) * 6}px)`,
+                    });
+
+                    // Subtitle — slightly slower parallax
+                    gsap.set('#hero-subtitle', {
+                        opacity: Math.max(0, 1 - p * 1.5),
+                        y: p * -40,
+                        filter: `blur(${Math.min(p * 1.5, 1) * 5}px)`,
+                    });
+
+                    // CTA buttons — fade + blur out
+                    gsap.set('#hero-cta', {
+                        opacity: Math.max(0, 1 - p * 1.5),
+                        y: p * -30,
+                        filter: `blur(${Math.min(p * 1.5, 1) * 5}px)`,
+                    });
+
+                    // Stats block — fade + blur out
+                    gsap.set('#hero-side', {
+                        opacity: Math.max(0, 1 - p * 1.2),
+                        y: p * -40,
+                        filter: `blur(${Math.min(p * 1.2, 1) * 6}px)`,
+                    });
+                }
+            });
+
+            // After hero content — blur-in reveal on scroll
+            ScrollTrigger.create({
+                trigger: '.after-hero',
+                start: 'top 80%',
+                end: 'top 40%',
+                scrub: true,
+                onUpdate: (self) => {
+                    const p = self.progress;
+                    gsap.set('#after-hero-content', {
+                        opacity: p,
+                        y: 40 * (1 - p),
+                        filter: `blur(${(1 - p) * 10}px)`,
+                    });
+                }
+            });
+        }
+
+        /* =================================================
+           NAVBAR SCROLL STATE
+           ================================================= */
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        lenis.on('scroll', ({ scroll }) => {
+            if (scroll > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            lastScroll = scroll;
+        });
+
+        /* =================================================
+           PERFORMANCE: Pause grain animation when not visible
+           ================================================= */
+        const grainEl = document.querySelector('.hero-grain');
+
+        const grainObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    grainEl.style.animationPlayState = 'running';
+                } else {
+                    grainEl.style.animationPlayState = 'paused';
+                }
+            });
+        }, { threshold: 0 });
+
+        if (grainEl) grainObserver.observe(grainEl.parentElement);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alpha Fitness — Video to Frame Sequence Generator V2</title>
+    <!-- FileSaver for triggering the download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; padding: 40px; background: #050505; color: #fff; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+        h1 { font-size: 24px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .step { background: #111; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #222; }
+        .step-title { font-weight: bold; color: #4caf50; margin-bottom: 15px; display: block; }
+        .progress-bar { width: 100%; height: 20px; background: #222; margin-top: 15px; border-radius: 10px; overflow: hidden; display: none; }
+        .progress-fill { height: 100%; background: #4caf50; width: 0%; transition: width 0.1s; }
+        #status { font-weight: bold; margin-top: 15px; font-size: 14px; color: #aaa; }
+        video { display: none; }
+        canvas { max-width: 100%; border-radius: 4px; margin-top: 15px; display: none; border: 1px solid #333; }
+        input[type="file"] { padding: 10px; background: #222; border-radius: 4px; border: 1px solid #444; color: white; width: 100%; box-sizing: border-box; }
+        button { background: white; color: black; border: none; padding: 10px 20px; font-weight: bold; border-radius: 4px; cursor: pointer; margin-top: 15px; }
+        button:disabled { background: #555; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <h1>Frame Generator V2 (Bypass Windows Errors)</h1>
+    <p>We are completely bypassing ZIP files. This tool will generate a single <b>frames.js</b> file that your site reads instantly.</p>
+    
+    <div class="step" id="step1">
+        <span class="step-title">Step 1: Select the Video</span>
+        <p>Please select the file: <code>assets/raw_files/Luxury_fitness_promo_202603240756.mp4</code></p>
+        <input type="file" id="video-input" accept="video/mp4">
+    </div>
+
+    <div class="step" id="step2" style="opacity: 0.5; pointer-events: none;">
+        <span class="step-title" id="step2-title">Step 2: Generate frames.js</span>
+        <button id="start-btn" disabled>Start Generation</button>
+        
+        <div id="status">Waiting for video...</div>
+        <div class="progress-bar" id="progress-bar"><div class="progress-fill" id="progress"></div></div>
+        
+        <canvas id="canvas"></canvas>
+        <video id="video" muted playsinline></video>
+    </div>
+
+    <div class="step" id="step3" style="opacity: 0.5; pointer-events: none;">
+        <span class="step-title">Step 3: Move the File</span>
+        <p>Once the <code>frames.js</code> file downloads, move it into your <code>assets/</code> folder.</p>
+        <p>After that, refresh <code>index2.html</code>!</p>
+    </div>
+
+    <script>
+        const videoInput = document.getElementById('video-input');
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const statusEl = document.getElementById('status');
+        const progressBar = document.getElementById('progress-bar');
+        const progressEl = document.getElementById('progress');
+        const startBtn = document.getElementById('start-btn');
+        
+        const FPS = 30; // 30 frames per second
+        let currentFrame = 0;
+        let totalFrames = 0;
+        const framesArray = [];
+        
+        // Handle file selection
+        videoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const url = URL.createObjectURL(file);
+            video.src = url;
+            
+            document.getElementById('step2').style.opacity = '1';
+            document.getElementById('step2').style.pointerEvents = 'auto';
+            statusEl.innerText = "Loading video metadata...";
+        });
+
+        // Setup after video loads
+        video.addEventListener('loadedmetadata', () => {
+            // Keep resolution reasonable for smooth web rendering (720p max width)
+            const maxW = 1280;
+            const scale = Math.min(1, maxW / video.videoWidth);
+            canvas.width = Math.floor(video.videoWidth * scale);
+            canvas.height = Math.floor(video.videoHeight * scale);
+            
+            totalFrames = Math.floor(video.duration * FPS);
+            statusEl.innerText = `Ready to extract ${totalFrames} frames at ${canvas.width}x${canvas.height}.`;
+            startBtn.disabled = false;
+        });
+
+        let capturing = false;
+
+        startBtn.addEventListener('click', () => {
+            startBtn.style.display = 'none';
+            canvas.style.display = 'block';
+            progressBar.style.display = 'block';
+            document.getElementById('step2-title').style.color = '#fff';
+            
+            // Start capturing via natural playback
+            capturing = true;
+            video.playbackRate = 0.5; // Slow down to ensure we catch everything
+            video.play();
+            captureNextFrame();
+        });
+
+        function captureNextFrame() {
+            if (!capturing) return;
+
+            if ('requestVideoFrameCallback' in video) {
+                video.requestVideoFrameCallback((now, metadata) => {
+                    processFrame();
+                });
+            } else {
+                // Fallback for older browsers
+                setTimeout(() => {
+                    if (!video.paused && !video.ended) {
+                        processFrame();
+                        requestAnimationFrame(captureNextFrame);
+                    }
+                }, 1000 / FPS);
+            }
+        }
+
+        function processFrame() {
+            if (video.ended) return;
+
+            // Draw to canvas
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            // Get JPEG base64 (quality 0.6 to keep JS file size small)
+            const base64 = canvas.toDataURL('image/jpeg', 0.6);
+            framesArray.push(base64);
+
+            // Update UI
+            const percent = Math.floor((video.currentTime / video.duration) * 100);
+            progressEl.style.width = `${percent}%`;
+            statusEl.innerText = `Recording frame ${currentFrame} (${percent}%)`;
+
+            // Process next frame
+            currentFrame++;
+
+            if ('requestVideoFrameCallback' in video) {
+                captureNextFrame();
+            }
+        }
+
+        video.addEventListener('ended', () => {
+            if (!capturing) return;
+            capturing = false;
+            
+            statusEl.innerText = 'Creating JS sequence file... Please wait, this may freeze for a few seconds.';
+            progressEl.style.width = '100%';
+            
+            // Generate and download JS file
+            setTimeout(() => {
+                const jsContent = "const VIDEO_FRAMES = " + JSON.stringify(framesArray) + ";";
+                const jsBlob = new Blob([jsContent], { type: "application/javascript" });
+                saveAs(jsBlob, "frames.js");
+                
+                statusEl.innerText = '✅ Complete! frames.js downloaded.';
+                statusEl.style.color = '#4caf50';
+                document.getElementById('step3').style.opacity = '1';
+                document.getElementById('step3').style.pointerEvents = 'auto';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
