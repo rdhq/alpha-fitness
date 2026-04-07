@@ -1,0 +1,9 @@
+assets/templates/
+assets/3d_models/
+assets/raw_files/
+assets/design_system2.html
+assets/frames.js
+extract_frames.html
+extract_frames_server.js
+index2.html
+.git/

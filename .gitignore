@@ -1,0 +1,19 @@
+# Development files
+assets/templates/
+assets/3d_models/
+assets/raw_files/
+assets/design_system2.html
+extract_frames.html
+extract_frames_server.js
+index2.html
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Node
+node_modules/

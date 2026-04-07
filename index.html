@@ -3,249 +3,420 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alpha Fitness — Redefine Your Limits</title>
-    <meta name="description" content="Alpha Fitness: A premium fitness experience built for those who demand excellence. Redefine your limits.">
+    <title>Alpha Fitness — Seu Limite é Mental</title>
+    <meta name="description" content="Alpha Fitness: A academia do seu bairro com estrutura completa, treinos de alta performance e ambiente motivador para você alcançar seus objetivos.">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Teko:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Teko:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Iconify -->
-    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    deep: '#050505',
+                    surface: '#0a0a0a',
+                },
+                fontFamily: {
+                    display: ['Bebas Neue', 'sans-serif'],
+                    mono: ['Geist Mono', 'monospace'],
+                }
+            }
+        }
+    }
+    </script>
 
-    <!-- GSAP & ScrollTrigger -->
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- GSAP + ScrollTrigger -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
     <!-- Lenis Smooth Scroll -->
-    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
 
     <style>
-        /* ============================================================
-           CSS CUSTOM PROPERTIES — derived from design_system.html
-           ============================================================ */
+        /* =====================================================
+           ALPHA FITNESS — DESIGN TOKENS
+           Following design_system.html language
+           ===================================================== */
         :root {
             --bg-deep: #050505;
-            --color-white: #ffffff;
-            --color-neutral-300: #d4d4d4;
-            --color-neutral-400: #a3a3a3;
-            --color-neutral-500: #737373;
-            --color-neutral-600: #525252;
-            --color-neutral-700: #404040;
-            --glass-bg: rgba(23, 23, 23, 0.45);
-            --glass-border: rgba(255, 255, 255, 0.06);
+            --bg-surface: #0a0a0a;
+            --color-primary: #ffffff;
+            --color-red: #dc2626;
+            --color-red-glow: rgba(220, 38, 38, 0.4);
+            --color-red-dark: #991b1b;
+            --color-accent: rgba(255, 255, 255, 0.9);
+            --color-muted: #a3a3a3;
+            --color-dim: #525252;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'Geist Mono', 'SF Mono', monospace;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* ============================================================
+        /* =====================================================
            RESET & BASE
-           ============================================================ */
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+           ===================================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         html {
             font-size: 16px;
-            /* Lenis will handle smooth scrolling via JS */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
         }
 
         body {
-            background: var(--bg-deep);
+            background-color: var(--bg-deep);
             color: #e5e5e5;
-            font-family: 'Inter', sans-serif;
+            font-family: var(--font-body);
             overflow-x: hidden;
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        body::-webkit-scrollbar { display: none; }
+        body::-webkit-scrollbar {
+            display: none;
+        }
 
         ::selection {
-            background: rgba(255,255,255,0.2);
-            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
         }
 
-        /* ============================================================
-           TYPOGRAPHY UTILITIES
-           ============================================================ */
-        .font-teko { font-family: 'Teko', sans-serif; }
-        .font-geist { font-family: 'Geist', sans-serif; }
-        .font-inter { font-family: 'Inter', sans-serif; }
-
+        /* =====================================================
+           TRANSPARENT STROKE LETTERING (from design_system)
+           ===================================================== */
         .text-transparent-stroke {
             color: transparent;
-            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.85);
-            text-shadow: 0 0 40px rgba(255,255,255,0.08);
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.08);
         }
 
-        .text-transparent-stroke-sm {
+        .text-transparent-stroke-thin {
             color: transparent;
             -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
         }
 
-        /* ============================================================
-           SCROLL CONTAINER — creates scroll distance for the video
-           ============================================================ */
-        .scroll-container {
-            position: relative;
-            width: 100%;
-            height: 500vh; /* 5 screens of scroll distance for the video */
+        /* =====================================================
+           NAVIGATION
+           ===================================================== */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            transition: all 0.5s var(--ease-out-expo);
         }
 
-        /* ============================================================
-           HERO — sticky / pinned while user scrolls
-           ============================================================ */
-        .hero {
+        .nav-bar.scrolled {
+            background: rgba(0, 0, 0, 0.45);
+            border-bottom-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo-img {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-logo:hover .nav-logo-img {
+            opacity: 0.85;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: white;
+            transition: width 0.3s var(--ease-out-expo);
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Nav CTA Button */
+        .nav-cta {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: white;
+            background: var(--color-red);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .nav-cta:hover {
+            background: #ef4444;
+            box-shadow: 0 0 30px rgba(220, 38, 38, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* =====================================================
+           HERO — SCROLL-DRIVEN VIDEO SECTION
+           ===================================================== */
+        .hero-wrapper {
+            position: relative;
+            height: 400vh; /* Scroll distance for video scrubbing */
+        }
+
+        .hero-sticky {
             position: sticky;
             top: 0;
             width: 100%;
             height: 100vh;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        }
+
+        /* Video Layer */
+        .hero-video-container {
+            position: absolute;
+            inset: 0;
             z-index: 1;
         }
 
-        /* ============================================================
-           VIDEO BACKGROUND
-           ============================================================ */
         .hero-video {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            z-index: 0;
-        }
-
-        /* ============================================================
-           OVERLAYS — depth, legibility, cinematic polish
-           ============================================================ */
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
+            opacity: 0; /* Hidden — canvas renders the frames */
             pointer-events: none;
         }
 
-        /* Primary darkness overlay */
-        .overlay-dark {
-            background: linear-gradient(
-                180deg,
-                rgba(5,5,5,0.70) 0%,
-                rgba(5,5,5,0.35) 35%,
-                rgba(5,5,5,0.25) 55%,
-                rgba(5,5,5,0.65) 85%,
-                rgba(5,5,5,0.90) 100%
-            );
-        }
-
-        /* Side vignette for depth */
-        .overlay-vignette {
-            background: radial-gradient(
-                ellipse 80% 80% at 50% 50%,
-                transparent 40%,
-                rgba(5,5,5,0.7) 100%
-            );
-        }
-
-        /* Subtle noise/grain texture */
-        .overlay-grain {
-            opacity: 0.035;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-            background-repeat: repeat;
-            background-size: 128px 128px;
-        }
-
-        /* Top-right light accent glow */
-        .overlay-glow {
-            background: radial-gradient(
-                ellipse 50% 50% at 75% 25%,
-                rgba(255,255,255,0.04) 0%,
-                transparent 70%
-            );
-        }
-
-        /* Bottom edge light line */
-        .overlay-bottom-line {
-            background: linear-gradient(
-                to top,
-                rgba(255,255,255,0.03) 0%,
-                transparent 2px
-            );
-        }
-
-        /* ============================================================
-           HERO CONTENT
-           ============================================================ */
-        .hero-content {
-            position: relative;
-            z-index: 10;
+        .hero-canvas {
             width: 100%;
-            max-width: 1440px;
-            padding: 0 clamp(24px, 5vw, 80px);
-            display: grid;
-            grid-template-columns: 1fr;
-            align-items: center;
-            gap: 40px;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
-        @media (min-width: 1024px) {
-            .hero-content {
-                grid-template-columns: 1.2fr 0.8fr;
-                gap: 60px;
-            }
+        /* Cinematic Overlays */
+        .hero-overlay-gradient {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                /* Bottom fade for content legibility */
+                linear-gradient(to top, 
+                    rgba(5, 5, 5, 1) 0%,
+                    rgba(5, 5, 5, 0.85) 8%,
+                    rgba(5, 5, 5, 0.5) 20%,
+                    transparent 45%
+                ),
+                /* Top vignette */
+                linear-gradient(to bottom, 
+                    rgba(5, 5, 5, 0.6) 0%,
+                    transparent 30%
+                ),
+                /* Lateral vignette */
+                radial-gradient(ellipse at center, 
+                    transparent 40%, 
+                    rgba(5, 5, 5, 0.7) 100%
+                );
+            pointer-events: none;
         }
 
-        /* --- Left: Main copy --- */
-        .hero-left {
+        /* Film Grain Overlay */
+        .hero-grain {
+            position: absolute;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            z-index: 3;
+            opacity: 0.035;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            animation: grainShift 0.5s steps(10) infinite;
+        }
+
+        @keyframes grainShift {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 35%); }
+            90% { transform: translate(-10%, 10%); }
+        }
+
+        /* Ambient Light Effects */
+        .hero-light-accent {
+            position: absolute;
+            z-index: 2;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .hero-light-accent.top-right {
+            top: -10%;
+            right: -5%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.04), transparent 60%);
+        }
+
+        .hero-light-accent.bottom-left {
+            bottom: 10%;
+            left: -10%;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.03), transparent 60%);
+        }
+
+        /* =====================================================
+           HERO CONTENT
+           ===================================================== */
+        .hero-content {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            justify-content: flex-end;
+            padding: 0 4vw 8vh;
+        }
+
+        .hero-content-inner {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 4rem;
+            align-items: end;
+        }
+
+        /* Left content block */
+        .hero-text-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
         }
 
         /* Badge */
         .hero-badge {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 6px 18px;
-            border-radius: 9999px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            margin-bottom: 32px;
+            gap: 0.6rem;
+            background: rgba(220, 38, 38, 0.06);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            width: fit-content;
+            margin-bottom: 2rem;
             opacity: 0;
         }
 
         .hero-badge .pulse-dot {
-            width: 7px;
-            height: 7px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
-            background: var(--color-white);
+            background: #dc2626;
             animation: pulse 2s ease-in-out infinite;
         }
 
-        .hero-badge span {
-            font-family: 'Geist', monospace;
-            font-size: 10px;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--color-neutral-400);
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+            50% { opacity: 0.6; box-shadow: 0 0 0 6px rgba(255,255,255,0); }
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.8); }
+        .hero-badge span {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
         }
 
         /* Headline */
         .hero-headline {
-            font-family: 'Teko', sans-serif;
+            font-family: var(--font-display);
             font-weight: 600;
             text-transform: uppercase;
             line-height: 0.88;
-            letter-spacing: -0.03em;
-            margin-bottom: 0;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
         }
 
         .hero-headline .line {
@@ -258,762 +429,2721 @@
             transform: translateY(110%);
         }
 
-        .hero-headline .line-1 .line-inner {
-            font-size: clamp(64px, 11vw, 160px);
-            color: var(--color-white);
+        .hero-headline .line-1 {
+            font-size: clamp(3.5rem, 10vw, 9rem);
+            color: white;
         }
 
-        .hero-headline .line-2 .line-inner {
-            font-size: clamp(64px, 11vw, 160px);
-            color: transparent;
-            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.80);
-            text-shadow: 0 0 60px rgba(255,255,255,0.06);
+        .hero-headline .line-2 {
+            font-size: clamp(3.5rem, 10vw, 9rem);
+            color: var(--color-red);
         }
 
-        .hero-headline .line-3 .line-inner {
-            font-size: clamp(64px, 11vw, 160px);
-            color: var(--color-white);
+        .hero-headline .line-3 {
+            font-size: clamp(2.5rem, 7vw, 6.5rem);
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.05em;
+            font-weight: 500;
         }
 
-        /* Sub-headline */
-        .hero-sub {
-            font-family: 'Inter', sans-serif;
-            font-weight: 300;
-            font-size: clamp(14px, 1.2vw, 18px);
-            color: var(--color-neutral-400);
+        /* Subtitle */
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.75);
             line-height: 1.7;
-            max-width: 440px;
-            margin-top: 32px;
+            max-width: 480px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+            margin-bottom: 2.5rem;
             opacity: 0;
         }
 
-        /* CTA Button — Shimmer Beam */
-        .hero-cta-wrap {
-            margin-top: 40px;
+        /* CTA */
+        .hero-cta-group {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
             opacity: 0;
         }
 
+        /* Shimmer Button (from design_system) */
         .btn-shimmer {
             position: relative;
             overflow: hidden;
             border-radius: 9999px;
-            background: #000;
+            background: rgba(255, 255, 255, 0.1); /* Acts as default border */
             padding: 1px;
             cursor: pointer;
             border: none;
-            outline: none;
         }
 
         .btn-shimmer::before {
             content: '';
             position: absolute;
-            top: -50%; left: -50%;
-            width: 200%; height: 200%;
-            background: conic-gradient(from 0deg, transparent 0 340deg, rgba(255,255,255,0.9) 360deg);
+            top: 50%;
+            left: 50%;
+            /* Must be square and large enough to always cover the full pill shape */
+            width: 0;
+            height: 0;
+            padding: 150%; /* Creates a perfect square relative to the widest dimension */
+            background: conic-gradient(from 0deg, transparent 0 340deg, #dc2626 360deg);
             animation: spin 2.5s linear infinite;
             opacity: 0;
-            transition: opacity 0.6s ease;
+            transition: opacity 0.6s;
+            transform: translate(-50%, -50%);
         }
 
-        .btn-shimmer:hover::before { opacity: 1; }
+        @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
 
-        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .btn-shimmer:hover::before { opacity: 1; }
 
         .btn-shimmer-inner {
             position: relative;
             z-index: 10;
-            background: #050505;
+            background: #0a0a0a; /* Solid color to completely hide the light inside */
             border-radius: 9999px;
             height: 100%; width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            transition: background 0.4s ease;
-            font-family: 'Inter', sans-serif;
-            font-weight: 500;
-            font-size: 14px;
-            color: #fff;
-            letter-spacing: 0.03em;
+            gap: 0.6rem;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: white;
+            padding: 1rem 2.5rem;
+            transition: all 0.4s ease;
         }
 
         .btn-shimmer:hover .btn-shimmer-inner {
-            background: #0a0a0a;
+            background: #141414;
         }
 
-        .btn-shimmer-inner iconify-icon {
-            font-size: 18px;
+        .btn-shimmer .btn-icon {
+            font-size: 1.1rem;
+            transition: transform 0.4s var(--ease-out-expo);
+        }
+
+        .btn-shimmer:hover .btn-icon {
+            transform: translateX(3px);
+        }
+
+        /* Secondary Link */
+        .hero-link {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .hero-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.5);
+            transition: width 0.4s var(--ease-out-expo);
+        }
+
+        .hero-link:hover {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .hero-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-link iconify-icon {
             transition: transform 0.3s ease;
         }
 
-        .btn-shimmer:hover .btn-shimmer-inner iconify-icon {
-            transform: translateX(4px);
+        .hero-link:hover iconify-icon {
+            transform: translate(2px, -2px);
         }
 
-        /* Scroll indicator */
+        /* Right side — stats / detail block */
+        .hero-side-block {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: flex-end;
+            text-align: right;
+            opacity: 0;
+            padding-bottom: 0.5rem;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .hero-stat-value {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: white;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-side-divider {
+            width: 40px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scroll Indicator */
         .scroll-indicator {
             position: absolute;
-            bottom: 36px;
+            bottom: 2rem;
             left: 50%;
             transform: translateX(-50%);
-            z-index: 10;
+            z-index: 15;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 0.8rem;
             opacity: 0;
         }
 
-        .scroll-indicator span {
-            font-family: 'Geist', monospace;
-            font-size: 9px;
+        .scroll-indicator-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(220, 38, 38, 0.5), transparent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-indicator-line::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, white, transparent);
+            animation: scrollLineMove 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollLineMove {
+            0% { top: -100%; }
+            100% { top: 100%; }
+        }
+
+        .scroll-indicator-text {
+            font-family: var(--font-mono);
+            font-size: 0.55rem;
             letter-spacing: 0.25em;
             text-transform: uppercase;
-            color: var(--color-neutral-600);
+            color: rgba(255, 255, 255, 0.25);
+            writing-mode: vertical-lr;
         }
 
-        .scroll-indicator iconify-icon {
-            font-size: 22px;
-            color: var(--color-neutral-500);
-            animation: scrollBounce 2s ease-in-out infinite;
-        }
-
-        @keyframes scrollBounce {
-            0%, 100% { transform: translateY(0); opacity: 0.6; }
-            50% { transform: translateY(6px); opacity: 1; }
-        }
-
-        /* --- Right: Glass info panels --- */
-        .hero-right {
+        /* =====================================================
+           VIDEO PROGRESS BAR
+           ===================================================== */
+        .video-progress {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            align-items: flex-end;
-        }
-
-        @media (max-width: 1023px) {
-            .hero-right {
-                display: none; /* hide on mobile for cleaner look */
-            }
-        }
-
-        .glass-panel {
-            background: var(--glass-bg);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 24px 28px;
-            width: 100%;
-            max-width: 340px;
-            opacity: 0;
-            transform: translateY(30px) translateX(20px);
-            transition: border-color 0.4s ease;
-        }
-
-        .glass-panel:hover {
-            border-color: rgba(255,255,255,0.12);
-        }
-
-        .glass-panel .panel-icon {
-            font-size: 28px;
-            color: rgba(255,255,255,0.7);
-            margin-bottom: 14px;
-            display: block;
-        }
-
-        .glass-panel h3 {
-            font-family: 'Teko', sans-serif;
-            font-weight: 500;
-            font-size: 22px;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--color-white);
-            margin-bottom: 6px;
-        }
-
-        .glass-panel p {
-            font-family: 'Inter', sans-serif;
-            font-weight: 300;
-            font-size: 13px;
-            color: var(--color-neutral-500);
-            line-height: 1.6;
-        }
-
-        /* ============================================================
-           HEADER / NAVBAR — floating glass
-           ============================================================ */
-        .site-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 60;
-            padding: 0 clamp(20px, 4vw, 60px);
-            height: 72px;
-            display: flex;
             align-items: center;
-            justify-content: space-between;
-            background: rgba(5,5,5,0.45);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-            transform: translateY(-100%);
+            gap: 0.8rem;
             opacity: 0;
+            transition: opacity 0.5s ease;
         }
 
-        .site-logo {
-            font-family: 'Teko', sans-serif;
-            font-size: clamp(20px, 2vw, 26px);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--color-white);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .video-progress.visible {
+            opacity: 1;
         }
 
-        .site-logo .logo-alpha {
-            color: transparent;
-            -webkit-text-stroke: 1px rgba(255,255,255,0.6);
-        }
-
-        .site-nav {
-            display: none;
-            gap: 36px;
-            list-style: none;
-        }
-
-        @media (min-width: 768px) {
-            .site-nav {
-                display: flex;
-            }
-        }
-
-        .site-nav a {
-            font-family: 'Inter', sans-serif;
-            font-size: 13px;
-            font-weight: 400;
-            color: var(--color-neutral-500);
-            text-decoration: none;
-            transition: color 0.3s ease;
-            letter-spacing: 0.02em;
-        }
-
-        .site-nav a:hover { color: var(--color-white); }
-
-        .header-cta {
-            display: none;
-        }
-
-        @media (min-width: 768px) {
-            .header-cta {
-                display: block;
-            }
-        }
-
-        .header-cta .btn-shimmer { height: 40px; width: 130px; }
-
-        /* ============================================================
-           MARQUEE SECTION — below the hero
-           ============================================================ */
-        .marquee-section {
+        .video-progress-track {
+            width: 2px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 100px;
             position: relative;
-            z-index: 2;
-            width: 100%;
-            border-top: 1px solid rgba(255,255,255,0.04);
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-            background: rgba(5,5,5,0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 24px 0;
             overflow: hidden;
+        }
+
+        .video-progress-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 100px;
+            transition: height 0.1s linear;
+        }
+
+        .video-progress-label {
+            font-family: var(--font-mono);
+            font-size: 0.5rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.2);
+            writing-mode: vertical-lr;
+        }
+
+        /* =====================================================
+           MARQUEE (from design_system)
+           ===================================================== */
+        .marquee-section {
+            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            background: rgba(0, 0, 0, 0.95);
+            padding: 1.5rem 0;
+            position: relative;
+            z-index: 20;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         .marquee-fade-left,
         .marquee-fade-right {
             position: absolute;
-            top: 0; bottom: 0;
-            width: 100px;
-            z-index: 5;
+            top: 0;
+            bottom: 0;
+            width: 120px;
+            z-index: 10;
             pointer-events: none;
         }
-        .marquee-fade-left { left: 0; background: linear-gradient(to right, var(--bg-deep), transparent); }
-        .marquee-fade-right { right: 0; background: linear-gradient(to left, var(--bg-deep), transparent); }
+
+        .marquee-fade-left {
+            left: 0;
+            background: linear-gradient(to right, var(--bg-deep), transparent);
+        }
+
+        .marquee-fade-right {
+            right: 0;
+            background: linear-gradient(to left, var(--bg-deep), transparent);
+        }
 
         .marquee-track {
             display: flex;
-            width: max-content;
-            animation: marquee 40s linear infinite;
-            gap: 48px;
-            align-items: center;
+            overflow: hidden;
+            width: 100%;
+            opacity: 0.6;
         }
 
-        @keyframes marquee {
+        .marquee-content {
+            display: flex;
+            white-space: nowrap;
+            gap: 3rem;
+            align-items: center;
+            min-width: max-content;
+            animation: marqueeMove 40s linear infinite;
+        }
+
+        @keyframes marqueeMove {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
 
-        .marquee-track span {
-            font-family: 'Teko', sans-serif;
-            font-size: clamp(22px, 3vw, 36px);
+        .marquee-text {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0.15em;
-            white-space: nowrap;
         }
 
-        .marquee-track .m-stroke {
+        .marquee-text.stroke {
             color: transparent;
-            -webkit-text-stroke: 1px rgba(255,255,255,0.5);
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
         }
 
-        .marquee-track .m-solid {
-            color: var(--color-white);
+        .marquee-text.solid {
+            color: white;
         }
 
-        .marquee-track iconify-icon {
-            font-size: 18px;
-            color: rgba(255,255,255,0.5);
+        .marquee-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
         }
 
-        /* ============================================================
-           AFTER-HERO SPACER — placeholder content hint
-           ============================================================ */
-        .after-hero {
+        /* =====================================================
+           PHOTO CAROUSEL ROWS
+           ===================================================== */
+        .gallery-section {
             position: relative;
-            z-index: 2;
-            min-height: 100vh;
+            z-index: 20;
             background: var(--bg-deep);
+            padding: 4rem 0;
+            overflow: hidden;
+        }
+
+        .gallery-section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 2rem;
+        }
+
+        .gallery-section-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-section-header p {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .gallery-row {
+            display: flex;
+            gap: 1rem;
+            padding: 0.5rem 0;
+            width: max-content;
+        }
+
+        .gallery-row.row-top {
+            animation: galleryScrollLeft 35s linear infinite;
+        }
+
+        .gallery-row.row-bottom {
+            animation: galleryScrollRight 40s linear infinite;
+        }
+
+        @keyframes galleryScrollLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes galleryScrollRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .gallery-item {
+            flex-shrink: 0;
+            width: 300px;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.15);
+            transition: background 0.4s ease;
+            pointer-events: none;
+        }
+
+        .gallery-item:hover::after {
+            background: transparent;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 80px 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
         }
 
-        .after-hero-inner {
-            text-align: center;
-            max-width: 600px;
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
         }
 
-        .after-hero-inner h2 {
-            font-family: 'Teko', sans-serif;
-            font-size: clamp(40px, 6vw, 80px);
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+            transform: scale(0.9);
+            filter: blur(10px);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .lightbox.active img {
+            transform: scale(1);
+            filter: blur(0px);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .gallery-item {
+                width: 220px;
+                height: 160px;
+            }
+
+            .gallery-section {
+                padding: 3rem 0;
+            }
+
+            .gallery-section-header {
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-item {
+                width: 180px;
+                height: 130px;
+                border-radius: 8px;
+            }
+
+            .gallery-row {
+                gap: 0.75rem;
+            }
+        }
+
+        /* =====================================================
+           DESIGN SYSTEM 2.0 — GLOBAL EFFECTS
+           ===================================================== */
+        .grain-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.025;
+        }
+        .bg-grid-pattern {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Flashlight Card Effect */
+        .flashlight-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .flashlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(220,38,38,0.06), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .flashlight-card:hover::before { opacity: 1; }
+
+        /* Corner Marks */
+        .corner-marks { position: relative; }
+        .corner-marks::before, .corner-marks::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            pointer-events: none;
+        }
+        .corner-marks::before {
+            top: 10px; left: 10px;
+            border-left: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .corner-marks::after {
+            bottom: 10px; right: 10px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Red Glow Pulse */
+        @keyframes pulse-red-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(220,38,38,0.15); }
+            50% { box-shadow: 0 0 40px rgba(220,38,38,0.35); }
+        }
+        .glow-red-pulse { animation: pulse-red-glow 3s ease-in-out infinite; }
+
+        /* Line Expand */
+        @keyframes line-expand {
+            from { width: 0; }
+            to { width: 60px; }
+        }
+
+        /* Sys-reveal animation system */
+        .sys-reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            filter: blur(4px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                        filter 1.2s ease-out;
+            will-change: opacity, transform;
+        }
+        .sys-reveal.sys-active {
+            opacity: 1;
+            transform: translate(0) scale(1);
+            filter: blur(0);
+        }
+        .sys-delay-100 { transition-delay: 120ms; }
+        .sys-delay-200 { transition-delay: 240ms; }
+        .sys-delay-300 { transition-delay: 360ms; }
+        .sys-delay-400 { transition-delay: 480ms; }
+        .sys-delay-500 { transition-delay: 600ms; }
+        .sys-delay-600 { transition-delay: 720ms; }
+        .sys-delay-700 { transition-delay: 840ms; }
+
+        /* Custom Cursor */
+        #custom-cursor {
+            pointer-events: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 14px; height: 14px;
+            background-color: var(--color-red);
+            border-radius: 50%;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.08s ease-out, width 0.2s, height 0.2s, background-color 0.2s;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+        }
+        body:hover #custom-cursor { opacity: 1; }
+
+        /* =====================================================
+           SHARED SECTION STYLES (v2)
+           ===================================================== */
+        .section-block {
+            position: relative;
+            z-index: 20;
+            background: var(--bg-deep);
+            padding: 6rem 5vw;
+        }
+        .section-block--alt {
+            background: #0a0a0a;
+        }
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--color-red);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
             font-weight: 600;
             text-transform: uppercase;
-            color: var(--color-white);
+            color: white;
             line-height: 0.95;
-            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(0.85rem, 1.1vw, 1rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.7;
+            max-width: 560px;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        .section-header .section-subtitle {
+            margin: 0 auto;
         }
 
-        .after-hero-inner p {
-            font-family: 'Inter', sans-serif;
+        /* Red line accent */
+        .red-line {
+            width: 50px;
+            height: 3px;
+            background: var(--color-red);
+            margin: 1.25rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* =====================================================
+           SCROLL ANIMATIONS
+           ===================================================== */
+        .anim-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+        }
+        .anim-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =====================================================
+           1. PLANS SECTION
+           ===================================================== */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .plan-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.06);
+            transition: background 0.4s ease;
+        }
+        .plan-card:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+        .plan-card:hover::before {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Featured plan */
+        .plan-card--featured {
+            border-color: var(--color-red);
+            background: rgba(220, 38, 38, 0.04);
+        }
+        .plan-card--featured::before {
+            background: var(--color-red);
+        }
+        .plan-card--featured:hover {
+            border-color: var(--color-red);
+            box-shadow: 0 20px 60px rgba(220, 38, 38, 0.15);
+        }
+        .plan-card--featured:hover::before {
+            background: var(--color-red);
+        }
+        .plan-badge {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: var(--color-red);
+            color: white;
+            font-family: var(--font-mono);
+            font-size: 0.55rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+        }
+        .plan-name {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        .plan-price {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+        .plan-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        .plan-period {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        .plan-features {
+            list-style: none;
+            flex: 1;
+            margin-bottom: 2rem;
+        }
+        .plan-features li {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .plan-features li iconify-icon {
+            color: var(--color-red);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .plan-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1.75rem;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .plan-cta--primary {
+            background: var(--color-red);
+            color: white;
+        }
+        .plan-cta--primary:hover {
+            background: #ef4444;
+            box-shadow: 0 8px 30px var(--color-red-glow);
+        }
+        .plan-cta--secondary {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .plan-cta--secondary:hover {
+            border-color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Kids plan - special */
+        .plan-card--kids {
+            border-color: rgba(220, 38, 38, 0.2);
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.03), transparent);
+        }
+        .plan-card--kids::before {
+            background: linear-gradient(90deg, var(--color-red), transparent);
+        }
+
+        /* =====================================================
+           2. EXPERIMENTAL CLASS SECTION
+           ===================================================== */
+        .experimental-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .experimental-visual {
+            position: relative;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(220, 38, 38, 0.02));
+            border: 1px solid rgba(220, 38, 38, 0.15);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+        }
+        .experimental-visual .big-free {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 8vw, 7rem);
+            font-weight: 700;
+            color: white;
+            line-height: 0.9;
+            text-transform: uppercase;
+        }
+        .experimental-visual .big-free-sub {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--color-red);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-top: 0.75rem;
+        }
+        .experimental-info h3 {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 1.25rem;
+        }
+        .experimental-info p {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
             font-weight: 300;
-            font-size: 15px;
-            color: var(--color-neutral-500);
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .experimental-info .highlight-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+        }
+        .experimental-info .price-note {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.05em;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 2px solid var(--color-red);
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 1.5rem;
+        }
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 2rem;
+            background: #25d366;
+            color: white;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .whatsapp-btn:hover {
+            background: #22c55e;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3);
+            transform: translateY(-2px);
+        }
+        .whatsapp-btn iconify-icon {
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .experimental-block {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* =====================================================
+           3. ASSESSMENT SECTION
+           ===================================================== */
+        .assess-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+        .assess-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 2rem 1.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .assess-card:hover {
+            border-color: rgba(220, 38, 38, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        .assess-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(220, 38, 38, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+        .assess-card-icon iconify-icon {
+            font-size: 1.25rem;
+            color: var(--color-red);
+        }
+        .assess-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        .assess-card p {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.35);
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+        .assess-price {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+        }
+        .assess-price span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Combo cards */
+        .assess-card--combo {
+            border-color: rgba(220, 38, 38, 0.2);
+            background: rgba(220, 38, 38, 0.03);
+        }
+
+        /* =====================================================
+           4. TRAINERS SECTION
+           ===================================================== */
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .trainer-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .trainer-card:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .trainer-photo {
+            width: 100%;
+            height: 280px;
+            background: rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            position: relative;
+            overflow: hidden;
+        }
+        .trainer-photo iconify-icon {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.08);
+        }
+        .trainer-photo::after {
+            content: 'Em breve';
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.55rem;
+            color: rgba(255, 255, 255, 0.25);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+        }
+        .trainer-info {
+            padding: 1.5rem;
+        }
+        .trainer-info h4 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+        .trainer-info .trainer-role {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            color: var(--color-red);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+        .trainer-info p {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.4);
             line-height: 1.7;
         }
 
-        /* ============================================================
-           RESPONSIVE TWEAKS
-           ============================================================ */
-        @media (max-width: 767px) {
-            .hero-headline .line-1 .line-inner,
-            .hero-headline .line-2 .line-inner,
-            .hero-headline .line-3 .line-inner {
-                font-size: clamp(48px, 14vw, 80px);
+        .trainer-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+        .trainer-service-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+        }
+        .trainer-service-item iconify-icon {
+            font-size: 1.2rem;
+            color: var(--color-red);
+            flex-shrink: 0;
+        }
+        .trainer-service-item span {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        /* =====================================================
+           5. CLASSES SCHEDULE
+           ===================================================== */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+        }
+        .schedule-day {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .schedule-day:hover {
+            border-color: rgba(220, 38, 38, 0.2);
+        }
+        .schedule-day-header {
+            background: rgba(220, 38, 38, 0.08);
+            border-bottom: 1px solid rgba(220, 38, 38, 0.1);
+            padding: 1rem;
+            text-align: center;
+        }
+        .schedule-day-header span {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+            letter-spacing: 0.05em;
+        }
+        .schedule-day-body {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            min-height: 180px;
+        }
+        .schedule-class {
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            border-left: 2px solid var(--color-red);
+        }
+        .schedule-class-name {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.15rem;
+        }
+        .schedule-class-time {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.35);
+            letter-spacing: 0.1em;
+        }
+        .schedule-notes {
+            margin-top: 2rem;
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+        }
+        .schedule-notes p {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.3);
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .schedule-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =====================================================
+           6. DIFFERENTIALS SECTION
+           ===================================================== */
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.25rem;
+        }
+        .diff-card {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+        }
+        .diff-card:hover {
+            border-color: rgba(220, 38, 38, 0.2);
+            background: rgba(220, 38, 38, 0.02);
+            transform: translateY(-3px);
+        }
+        .diff-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(220, 38, 38, 0.06);
+            border: 1px solid rgba(220, 38, 38, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .diff-icon iconify-icon {
+            font-size: 1.3rem;
+            color: var(--color-red);
+        }
+        .diff-text h4 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 0.35rem;
+        }
+        .diff-text p {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.35);
+            line-height: 1.7;
+        }
+
+        /* =====================================================
+           7. FINAL CTA
+           ===================================================== */
+        .final-cta {
+            position: relative;
+            z-index: 20;
+            background: linear-gradient(180deg, var(--bg-deep) 0%, rgba(220, 38, 38, 0.06) 50%, var(--bg-deep) 100%);
+            padding: 8rem 5vw;
+            text-align: center;
+            overflow: hidden;
+        }
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.08), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .final-cta-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .final-cta h2 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            color: white;
+            line-height: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        .final-cta p {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+        .final-cta .phone-display {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            color: white;
+            letter-spacing: 0.05em;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        .final-cta .phone-display iconify-icon {
+            color: var(--color-red);
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* =====================================================
+           8. FOOTER
+           ===================================================== */
+        .site-footer {
+            position: relative;
+            z-index: 20;
+            background: #030303;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 4rem 5vw 2rem;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 0.75rem;
+        }
+        .footer-brand p {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.3);
+            line-height: 1.8;
+            max-width: 300px;
+        }
+        .footer-col h4 {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 1.25rem;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 0.6rem;
+        }
+        .footer-col ul li a {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.35);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-col ul li a:hover {
+            color: white;
+        }
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-social a:hover {
+            border-color: var(--color-red);
+            color: var(--color-red);
+            background: rgba(220, 38, 38, 0.06);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-bottom p {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =====================================================
+           MARQUEE DIVIDER
+           ===================================================== */
+        .marquee-divider {
+            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            background: rgba(0, 0, 0, 0.4);
+            padding: 1.25rem 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 20;
+        }
+        .marquee-track {
+            display: flex;
+            white-space: nowrap;
+            gap: 3rem;
+            animation: marquee-scroll 30s linear infinite;
+            align-items: center;
+        }
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track span {
+            font-family: var(--font-display);
+            font-size: clamp(1.25rem, 2.5vw, 2rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            flex-shrink: 0;
+        }
+        .marquee-track .stroke-text {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+        }
+        .marquee-track .solid-text {
+            color: rgba(255, 255, 255, 0.3);
+        }
+        .marquee-track iconify-icon {
+            color: var(--color-red);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+        @media (max-width: 1024px) {
+            .hero-content-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
             }
 
-            .hero-left {
+            .hero-side-block {
+                flex-direction: row;
                 align-items: center;
+                justify-content: center;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero-side-divider {
+                width: 1px;
+                height: 30px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                padding: 0.75rem 1.25rem;
+            }
+
+            .hero-content {
+                justify-content: center;
+                align-items: center;
+                padding: 80px 6vw 3vh;
+            }
+
+            .hero-content-inner {
+                gap: 2rem;
                 text-align: center;
             }
 
-            .hero-sub {
-                text-align: center;
-                margin-left: auto;
-                margin-right: auto;
+            .hero-text-block {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
             }
 
-            .hero-cta-wrap {
-                align-self: center;
+            .hero-headline {
+                margin-bottom: 1rem;
+                align-items: center;
+            }
+
+            .hero-subtitle {
+                margin-bottom: 1.5rem;
+                font-size: 0.95rem;
+                text-align: center;
+                max-width: 90%;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .hero-side-block {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+
+            .hero-stat {
+                text-align: center;
+            }
+
+            .hero-stat-value {
+                font-size: 2rem;
+            }
+
+            .hero-stat-label {
+                font-size: 0.6rem;
+            }
+
+            .video-progress {
+                right: 1rem;
+            }
+
+            .scroll-indicator {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content {
+                padding: 70px 5vw 2vh;
+            }
+
+            .hero-badge {
+                margin-bottom: 0.75rem;
+            }
+
+            .hero-badge span {
+                font-size: 0.6rem;
+            }
+
+            .hero-headline {
+                margin-bottom: 0.75rem;
+            }
+
+            .hero-headline .line-1,
+            .hero-headline .line-2 {
+                font-size: 4rem;
+            }
+
+            .hero-headline .line-3 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                margin-bottom: 1.25rem;
+                font-size: 0.9rem;
+                line-height: 1.7;
+            }
+
+            .btn-shimmer-inner {
+                padding: 1rem 2.5rem;
+                font-size: 0.75rem;
+            }
+
+            .hero-side-block {
+                gap: 1.25rem;
+            }
+
+            .hero-stat-value {
+                font-size: 1.75rem;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- ================================================================
-         FIXED GLASS HEADER
-         ================================================================ -->
-    <header class="site-header" id="siteHeader">
-        <a href="#" class="site-logo">
-            <span class="logo-alpha">Alpha</span> Fitness
+    <!-- Global Effects -->
+    <div class="grain-overlay"></div>
+    <div class="fixed inset-0 pointer-events-none z-0 bg-grid-pattern opacity-30"></div>
+    <div class="hidden md:block" id="custom-cursor"></div>
+
+    <!-- ============================================
+         NAVIGATION
+         ============================================ -->
+    <header class="nav-bar" id="navbar">
+        <a href="#" class="nav-logo" style="display:flex;align-items:center;gap:0.75rem;">
+            <img src="assets/images/logo.png" alt="Alpha Fitness" class="nav-logo-img">
         </a>
         <nav>
-            <ul class="site-nav">
-                <li><a href="#">Modalidades</a></li>
-                <li><a href="#">Unidades</a></li>
-                <li><a href="#">Planos</a></li>
-                <li><a href="#">Contato</a></li>
+            <ul class="nav-links">
+                <li><a href="#planos">Planos</a></li>
+                <li><a href="#aulas">Aulas</a></li>
+                <li><a href="#diferenciais">Estrutura</a></li>
+                <li><a href="#cta-final">Contato</a></li>
             </ul>
         </nav>
-        <div class="header-cta">
-            <button class="btn-shimmer" style="height:40px;width:130px;">
-                <span class="btn-shimmer-inner" style="font-size:13px;">Comece Agora</span>
-            </button>
-        </div>
+        <a href="https://wa.me/5511993135912?text=Olá!%20Quero%20fazer%20minha%20matrícula!" class="nav-cta" style="text-decoration:none;background:var(--color-red);border-color:var(--color-red);">Matricule-se</a>
     </header>
 
-    <!-- ================================================================
-         SCROLL CONTAINER — drives the video timeline
-         ================================================================ -->
-    <div class="scroll-container" id="scrollContainer">
+    <!-- ============================================
+         HERO SECTION — Scroll-Driven Video
+         ============================================ -->
+    <section class="hero-wrapper" id="hero-wrapper">
+        <div class="hero-sticky" id="hero-sticky">
 
-        <!-- HERO SECTION — pinned -->
-        <section class="hero" id="hero">
-
-            <!-- Background Video -->
-            <video
-                class="hero-video"
-                id="heroVideo"
-                src="assets/raw_files/Luxury_fitness_promo_202603240756.mp4"
-                muted
-                playsinline
-                preload="auto"
-            ></video>
+            <!-- Image Sequence Canvas -->
+            <div class="hero-video-container">
+                <canvas class="hero-canvas" id="hero-canvas"></canvas>
+            </div>
 
             <!-- Cinematic Overlays -->
-            <div class="hero-overlay overlay-dark"></div>
-            <div class="hero-overlay overlay-vignette"></div>
-            <div class="hero-overlay overlay-grain"></div>
-            <div class="hero-overlay overlay-glow"></div>
-            <div class="hero-overlay overlay-bottom-line"></div>
+            <div class="hero-overlay-gradient"></div>
+            <div class="hero-grain"></div>
 
-            <!-- Content -->
+            <!-- Ambient Light Accents -->
+            <div class="hero-light-accent top-right" id="light-tr"></div>
+            <div class="hero-light-accent bottom-left" id="light-bl"></div>
+
+            <!-- Hero Content -->
             <div class="hero-content">
+                <div class="hero-content-inner">
 
-                <!-- LEFT: Main copy -->
-                <div class="hero-left">
+                    <!-- Left: Text Block -->
+                    <div class="hero-text-block">
 
-                    <!-- Badge -->
-                    <div class="hero-badge" id="heroBadge">
-                        <div class="pulse-dot"></div>
-                        <span>Premium Fitness Experience</span>
-                    </div>
+                        <!-- Badge -->
+                        <div class="hero-badge" id="hero-badge">
+                            <div class="pulse-dot"></div>
+                            <span>Resultados reais. Estrutura real.</span>
+                        </div>
 
-                    <!-- Headline -->
-                    <h1 class="hero-headline" id="heroHeadline">
-                        <span class="line line-1"><span class="line-inner">Redefine</span></span>
-                        <span class="line line-2"><span class="line-inner">Your</span></span>
-                        <span class="line line-3"><span class="line-inner">Limits</span></span>
-                    </h1>
-
-                    <!-- Sub-headline -->
-                    <p class="hero-sub" id="heroSub">
-                        Treinamento de alta performance em um ambiente projetado para quem busca excelência, disciplina e resultados extraordinários.
-                    </p>
-
-                    <!-- CTA -->
-                    <div class="hero-cta-wrap" id="heroCTA">
-                        <button class="btn-shimmer" style="height:56px;width:220px;" id="ctaButton">
-                            <span class="btn-shimmer-inner">
-                                Comece Sua Jornada
-                                <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                        <!-- Headline with line-reveal animation -->
+                        <h1 class="hero-headline" id="hero-headline">
+                            <span class="line">
+                                <span class="line-inner line-1">Alpha</span>
                             </span>
-                        </button>
-                    </div>
-                </div>
+                            <span class="line">
+                                <span class="line-inner line-2">Fitness</span>
+                            </span>
+                            <span class="line">
+                                <span class="line-inner line-3">Seu limite é mental.</span>
+                            </span>
+                        </h1>
 
-                <!-- RIGHT: Glass info panels -->
-                <div class="hero-right" id="heroRight">
-                    <div class="glass-panel" id="panel1">
-                        <iconify-icon icon="solar:dumbbell-large-bold-duotone" class="panel-icon"></iconify-icon>
-                        <h3>Equipamentos Elite</h3>
-                        <p>Tecnologia de ponta e maquinário profissional para máxima performance.</p>
+                        <!-- Subtitle -->
+                        <p class="hero-subtitle" id="hero-subtitle">
+                            Treino sério, acompanhamento profissional e um ambiente
+                            que não te deixa desistir. Essa é a Alpha.
+                        </p>
+
+                        <!-- CTA Group -->
+                        <div class="hero-cta-group" id="hero-cta">
+                            <a href="https://wa.me/5511993135912?text=Olá!%20Quero%20conhecer%20a%20Alpha%20Fitness!" class="btn-shimmer" style="text-decoration:none;">
+                                <span class="btn-shimmer-inner">
+                                    Quero Conhecer
+                                    <iconify-icon icon="solar:arrow-right-linear" class="btn-icon"></iconify-icon>
+                                </span>
+                            </a>
+                            <a href="#planos" class="hero-link">
+                                Ver Planos
+                                <iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon>
+                            </a>
+                        </div>
                     </div>
-                    <div class="glass-panel" id="panel2">
-                        <iconify-icon icon="solar:heart-pulse-bold-duotone" class="panel-icon"></iconify-icon>
-                        <h3>Acompanhamento</h3>
-                        <p>Personal trainers certificados e análise biométrica em tempo real.</p>
+
+                    <!-- Right: Stats Block -->
+                    <div class="hero-side-block" id="hero-side">
+                        <div class="hero-stat">
+                            <span class="hero-stat-value">6h-23h</span>
+                            <span class="hero-stat-label">Seg a Sex</span>
+                        </div>
+                        <div class="hero-side-divider"></div>
+                        <div class="hero-stat">
+                            <span class="hero-stat-value">500+</span>
+                            <span class="hero-stat-label">Alunos</span>
+                        </div>
+                        <div class="hero-side-divider"></div>
+                        <div class="hero-stat">
+                            <span class="hero-stat-value">Top</span>
+                            <span class="hero-stat-label">Profissionais</span>
+                        </div>
                     </div>
-                    <div class="glass-panel" id="panel3">
-                        <iconify-icon icon="solar:shield-check-bold-duotone" class="panel-icon"></iconify-icon>
-                        <h3>Acesso 24h</h3>
-                        <p>Segurança e exclusividade com acesso irrestrito, todos os dias.</p>
-                    </div>
+
                 </div>
             </div>
 
             <!-- Scroll Indicator -->
-            <div class="scroll-indicator" id="scrollIndicator">
-                <iconify-icon icon="solar:mouse-minimalistic-broken"></iconify-icon>
-                <span>Scroll para descobrir</span>
+            <div class="scroll-indicator" id="scroll-indicator">
+                <div class="scroll-indicator-line"></div>
+                <span class="scroll-indicator-text">Role</span>
             </div>
 
-        </section>
+        </div>
+    </section>
+
+    <!-- Video Progress Indicator -->
+    <div class="video-progress" id="video-progress">
+        <div class="video-progress-track">
+            <div class="video-progress-fill" id="video-progress-fill"></div>
+        </div>
+        <span class="video-progress-label">Video</span>
     </div>
 
-    <!-- ================================================================
-         MARQUEE BAND
-         ================================================================ -->
+    <!-- Marquee Divider -->
     <div class="marquee-section">
         <div class="marquee-fade-left"></div>
         <div class="marquee-fade-right"></div>
         <div class="marquee-track">
-            <span class="m-stroke">Alpha Fitness</span>
-            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
-            <span class="m-solid">Performance</span>
-            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
-            <span class="m-stroke">Disciplina</span>
-            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
-            <span class="m-solid">Resultado</span>
-            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
-            <span class="m-stroke">Exclusividade</span>
-            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
-            <span class="m-solid">Evolução</span>
-            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
-            <!-- Duplicates for seamless loop -->
-            <span class="m-stroke">Alpha Fitness</span>
-            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
-            <span class="m-solid">Performance</span>
-            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
-            <span class="m-stroke">Disciplina</span>
-            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
-            <span class="m-solid">Resultado</span>
-            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
-            <span class="m-stroke">Exclusividade</span>
-            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
-            <span class="m-solid">Evolução</span>
-            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
+            <div class="marquee-content">
+                <span class="marquee-text stroke">Disciplina</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text solid">Resultado</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text stroke">Sem Desculpa</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text solid">Alpha Fitness</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text stroke">Consistência</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text solid">Evolução</span>
+                <div class="marquee-dot"></div>
+                <!-- Duplicate -->
+                <span class="marquee-text stroke">Disciplina</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text solid">Resultado</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text stroke">Sem Desculpa</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text solid">Alpha Fitness</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text stroke">Consistência</span>
+                <div class="marquee-dot"></div>
+                <span class="marquee-text solid">Evolução</span>
+                <div class="marquee-dot"></div>
+            </div>
         </div>
     </div>
 
-    <!-- ================================================================
-         AFTER-HERO SPACER (content hint)
-         ================================================================ -->
-    <section class="after-hero">
-        <div class="after-hero-inner">
-            <h2>O Próximo<br>Nível</h2>
-            <p>Em breve, mais sobre a experiência Alpha Fitness — modalidades, planos e unidades projetadas para quem não aceita o ordinário.</p>
+    <!-- ============================================
+         GALLERY — Dual Carousel
+         ============================================ -->
+    <section class="gallery-section" id="gallery-section">
+        <div class="gallery-section-header">
+            <h2>Veja Por Dentro</h2>
+            <p>Estrutura montada pra quem treina de verdade.</p>
+        </div>
+
+        <!-- Row 1 — scrolls left -->
+        <div class="gallery-row row-top">
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-01.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-02.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-03.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-04.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-05.jpg" alt="Alpha Fitness"></div>
+            <!-- Duplicate for seamless loop -->
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-01.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-02.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-03.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-04.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-05.jpg" alt="Alpha Fitness"></div>
+        </div>
+
+        <!-- Row 2 — scrolls right -->
+        <div class="gallery-row row-bottom">
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-06.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-07.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-08.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-09.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-01.jpg" alt="Alpha Fitness"></div>
+            <!-- Duplicate for seamless loop -->
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-06.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-07.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-08.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-09.jpg" alt="Alpha Fitness"></div>
+            <div class="gallery-item"><img src="assets/images/gallery/gallery-01.jpg" alt="Alpha Fitness"></div>
         </div>
     </section>
 
-    <!-- ================================================================
-         JAVASCRIPT — GSAP, ScrollTrigger, Lenis, Video Scrubbing
-         ================================================================ -->
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close">
+            <iconify-icon icon="solar:close-circle-linear"></iconify-icon>
+        </button>
+        <img id="lightbox-img" src="" alt="Foto Alpha Fitness">
+    </div>
+
+
+    <!-- ============================================
+         MARQUEE DIVIDER (design_system2 style)
+         ============================================ -->
+    <div class="marquee-divider" style="border-top:1px solid rgba(220,38,38,0.1);border-bottom:1px solid rgba(220,38,38,0.1);">
+        <div class="marquee-track">
+            <span class="stroke-text">Alpha Fitness</span>
+            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" style="color:var(--color-red);"></iconify-icon>
+            <span class="solid-text" style="color:rgba(220,38,38,0.5);">Sem Desculpa</span>
+            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" style="color:var(--color-red);"></iconify-icon>
+            <span class="stroke-text">Disciplina</span>
+            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" style="color:var(--color-red);"></iconify-icon>
+            <span class="solid-text" style="color:rgba(220,38,38,0.5);">Resultado</span>
+            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" style="color:var(--color-red);"></iconify-icon>
+            <span class="stroke-text">Evolução</span>
+            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" style="color:var(--color-red);"></iconify-icon>
+            <span class="solid-text" style="color:rgba(220,38,38,0.5);">Consistência</span>
+            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" style="color:var(--color-red);"></iconify-icon>
+            <span class="stroke-text">Alpha Fitness</span>
+            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" style="color:var(--color-red);"></iconify-icon>
+            <span class="solid-text" style="color:rgba(220,38,38,0.5);">Sem Desculpa</span>
+            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" style="color:var(--color-red);"></iconify-icon>
+            <span class="stroke-text">Disciplina</span>
+            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" style="color:var(--color-red);"></iconify-icon>
+            <span class="solid-text" style="color:rgba(220,38,38,0.5);">Resultado</span>
+            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" style="color:var(--color-red);"></iconify-icon>
+            <span class="stroke-text">Evolução</span>
+            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" style="color:var(--color-red);"></iconify-icon>
+            <span class="solid-text" style="color:rgba(220,38,38,0.5);">Consistência</span>
+            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone" style="color:var(--color-red);"></iconify-icon>
+        </div>
+    </div>
+
+    <!-- ============================================
+         1. PLANOS (design_system2 — gym-rehabilita pricing cards)
+         ============================================ -->
+    <section class="relative z-20 bg-[#050505] py-24 px-6 overflow-hidden" id="planos">
+        <!-- Ambient Glow -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-red-600/[0.03] blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16 sys-reveal">
+                <span class="text-[10px] font-mono text-red-600 uppercase tracking-[0.4em] mb-3 block">// Escolha seu plano</span>
+                <h2 class="text-5xl md:text-6xl font-display text-white tracking-wide uppercase mb-4">Invista Em Você</h2>
+                <p class="text-sm text-zinc-500 max-w-lg mx-auto leading-relaxed">Sem taxa de adesão. Sem surpresa. Só treino e resultado.</p>
+                <div class="w-14 h-[2px] bg-red-600 mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-5 items-center">
+                <!-- Mensal -->
+                <div class="flashlight-card p-8 rounded-2xl border border-neutral-800 bg-black transition-all duration-300 hover:border-zinc-600 group sys-reveal sys-delay-100" onmousemove="updateFlashlight(event, this)">
+                    <div class="text-[10px] font-mono font-semibold text-zinc-500 mb-4 uppercase tracking-[0.3em]">Mensal</div>
+                    <div class="flex items-baseline gap-1 mb-1"><span class="text-5xl font-display tracking-tight text-white">R$130</span></div>
+                    <span class="text-[10px] text-zinc-600 font-mono">/mês · sem fidelidade</span>
+                    <ul class="space-y-3 my-8 text-sm text-neutral-400">
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-white text-base flex-shrink-0"></iconify-icon>Acesso completo</li>
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-white text-base flex-shrink-0"></iconify-icon>Aulas coletivas</li>
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-white text-base flex-shrink-0"></iconify-icon>Flexibilidade total</li>
+                    </ul>
+                    <a href="https://wa.me/5511993135912?text=Olá!%20Tenho%20interesse%20no%20plano%20Mensal." class="block w-full py-3 text-center text-sm font-semibold border border-neutral-700 text-white hover:bg-white hover:text-black transition-all uppercase tracking-wider">Quero Treinar</a>
+                </div>
+
+                <!-- Recorrente — DESTAQUE -->
+                <div class="flashlight-card p-8 rounded-2xl border border-red-600 relative shadow-2xl shadow-red-600/10 transform md:-translate-y-4 bg-black transition-all duration-300 hover:shadow-red-600/20 glow-red-pulse sys-reveal sys-delay-200" onmousemove="updateFlashlight(event, this)">
+                    <div class="absolute top-0 right-8 -translate-y-1/2 px-4 py-1.5 text-[9px] font-mono font-bold uppercase tracking-[0.2em] bg-red-600 text-white">Mais Escolhido</div>
+                    <div class="text-[10px] font-mono font-semibold mb-4 uppercase tracking-[0.3em] text-red-500">Recorrente</div>
+                    <div class="flex items-baseline gap-1 mb-1"><span class="text-5xl font-display tracking-tight text-white">R$110</span></div>
+                    <span class="text-[10px] text-zinc-600 font-mono">/mês · débito automático</span>
+                    <ul class="space-y-3 my-8 text-sm text-neutral-300">
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-red-500 text-base flex-shrink-0"></iconify-icon>Acesso completo</li>
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-red-500 text-base flex-shrink-0"></iconify-icon>Aulas coletivas</li>
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-red-500 text-base flex-shrink-0"></iconify-icon>Economia de R$20/mês</li>
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-red-500 text-base flex-shrink-0"></iconify-icon>Cobrança automática</li>
+                    </ul>
+                    <a href="https://wa.me/5511993135912?text=Olá!%20Tenho%20interesse%20no%20plano%20Recorrente." class="block w-full py-3 text-center text-sm font-semibold bg-red-600 text-white hover:bg-red-500 hover:shadow-[0_0_30px_rgba(220,38,38,0.3)] transition-all uppercase tracking-wider">Começar Agora</a>
+                </div>
+
+                <!-- Anual -->
+                <div class="flashlight-card p-8 rounded-2xl border border-neutral-800 bg-black transition-all duration-300 hover:border-zinc-600 group sys-reveal sys-delay-300" onmousemove="updateFlashlight(event, this)">
+                    <div class="text-[10px] font-mono font-semibold text-zinc-500 mb-4 uppercase tracking-[0.3em]">Anual</div>
+                    <div class="flex items-baseline gap-1 mb-1"><span class="text-5xl font-display tracking-tight text-white">R$90</span></div>
+                    <span class="text-[10px] text-zinc-600 font-mono">/mês · pagamento anual</span>
+                    <ul class="space-y-3 my-8 text-sm text-neutral-400">
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-white text-base flex-shrink-0"></iconify-icon>Acesso completo</li>
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-white text-base flex-shrink-0"></iconify-icon>Aulas coletivas</li>
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-white text-base flex-shrink-0"></iconify-icon>Economia de R$480/ano</li>
+                    </ul>
+                    <a href="https://wa.me/5511993135912?text=Olá!%20Tenho%20interesse%20no%20plano%20Anual." class="block w-full py-3 text-center text-sm font-semibold border border-neutral-700 text-white hover:bg-white hover:text-black transition-all uppercase tracking-wider">Garantir Vaga</a>
+                </div>
+
+                <!-- Kids -->
+                <div class="flashlight-card p-8 rounded-2xl border border-red-600/15 bg-black transition-all duration-300 hover:border-red-600/40 group sys-reveal sys-delay-400" style="background:linear-gradient(135deg,rgba(220,38,38,0.03),transparent);" onmousemove="updateFlashlight(event, this)">
+                    <div class="text-[10px] font-mono font-semibold text-red-500 mb-4 uppercase tracking-[0.3em]">Kids</div>
+                    <div class="flex items-baseline gap-1 mb-1"><span class="text-3xl font-display tracking-tight text-white">a partir de R$74,99</span></div>
+                    <span class="text-[10px] text-zinc-600 font-mono">/mês</span>
+                    <ul class="space-y-3 my-8 text-sm text-neutral-400">
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-red-500 text-base flex-shrink-0"></iconify-icon>Atividades infantis</li>
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-red-500 text-base flex-shrink-0"></iconify-icon>Acompanhamento profissional</li>
+                        <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-bold" class="text-red-500 text-base flex-shrink-0"></iconify-icon>Ambiente seguro</li>
+                    </ul>
+                    <a href="https://wa.me/5511993135912?text=Olá!%20Tenho%20interesse%20no%20plano%20Kids." class="block w-full py-3 text-center text-sm font-semibold border border-red-600/30 text-red-500 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all uppercase tracking-wider">Conhecer o Plano</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         2. AULA EXPERIMENTAL
+         ============================================ -->
+    <section class="relative z-20 bg-neutral-950 border-y border-neutral-800/50 py-24 px-6" id="experimental">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="relative corner-marks rounded-2xl overflow-hidden border border-red-600/15 min-h-[320px] flex flex-col items-center justify-center sys-reveal">
+                <img src="assets/images/hero/aula-experimental.png" alt="Aula experimental Alpha Fitness" class="absolute inset-0 w-full h-full object-cover opacity-40">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20"></div>
+                <div class="relative z-10 text-center">
+                    <div class="text-[clamp(5rem,12vw,8rem)] font-display text-white leading-[0.85] uppercase drop-shadow-[0_4px_30px_rgba(0,0,0,0.5)]">Grátis</div>
+                    <div class="text-[10px] font-mono text-red-500 tracking-[0.3em] uppercase mt-4">Aula experimental · Seg a Sex · 9h às 17h</div>
+                </div>
+            </div>
+            <div class="sys-reveal sys-delay-200">
+                <span class="text-[10px] font-mono text-red-600 uppercase tracking-[0.4em] mb-3 block">// Primeira vez aqui?</span>
+                <h3 class="text-3xl md:text-4xl font-display text-white uppercase tracking-tight mb-6">Prove Antes<br>De Pagar</h3>
+                <p class="text-sm text-neutral-400 leading-relaxed mb-4">De <span class="text-white font-medium">segunda a sexta, das 9h às 17h</span>, seu primeiro treino é por nossa conta. Zero compromisso.</p>
+                <div class="text-[11px] font-mono text-zinc-500 leading-relaxed p-4 bg-zinc-900/50 border-l-2 border-red-600 rounded-r-lg mb-6">Fora desse horário, a aula avulsa custa R$20 — e se você fechar o plano, esse valor volta como desconto na ativação.</div>
+                <a href="https://wa.me/5511993135912?text=Olá!%20Gostaria%20de%20agendar%20uma%20aula%20experimental." class="inline-flex items-center gap-2 px-6 py-3.5 bg-[#25d366] text-white text-sm font-semibold rounded-lg hover:shadow-[0_0_25px_rgba(37,211,102,0.3)] hover:-translate-y-0.5 transition-all uppercase tracking-wider">
+                    <iconify-icon icon="mdi:whatsapp" width="18"></iconify-icon>
+                    Agendar Minha Aula Grátis
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         3. AVALIAÇÃO FÍSICA
+         ============================================ -->
+    <section class="relative z-20 bg-[#050505] py-24 px-6" id="avaliacao">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 sys-reveal">
+                <span class="text-[10px] font-mono text-red-600 uppercase tracking-[0.4em] mb-3 block">// Números não mentem</span>
+                <h2 class="text-5xl md:text-6xl font-display text-white tracking-wide uppercase mb-4">Avaliação Física</h2>
+                <p class="text-sm text-zinc-500 max-w-lg mx-auto">Sem dados, você está chutando. Com eles, você está treinando.</p>
+                <div class="w-14 h-[2px] bg-red-600 mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div class="flashlight-card p-8 rounded-2xl border border-neutral-800 bg-black transition-all duration-300 group hover:border-red-600/50 hover:shadow-[0_0_30px_rgba(220,38,38,0.08)] sys-reveal sys-delay-100" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-12 h-12 rounded-full border border-neutral-800 bg-neutral-900 flex items-center justify-center mb-6 group-hover:bg-red-600 group-hover:border-red-600 group-hover:text-black transition-colors text-white"><iconify-icon icon="solar:graph-new-bold-duotone" width="22"></iconify-icon></div>
+                    <h4 class="text-lg font-display text-white uppercase tracking-tight mb-2">Bioimpedância</h4>
+                    <p class="text-xs text-zinc-500 leading-relaxed mb-6">Gordura, massa muscular, gordura visceral, água corporal e mais.</p>
+                    <span class="text-3xl font-display text-white">R$40</span>
+                </div>
+                <div class="flashlight-card p-8 rounded-2xl border border-neutral-800 bg-black transition-all duration-300 group hover:border-red-600/50 hover:shadow-[0_0_30px_rgba(220,38,38,0.08)] sys-reveal sys-delay-200" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-12 h-12 rounded-full border border-neutral-800 bg-neutral-900 flex items-center justify-center mb-6 group-hover:bg-red-600 group-hover:border-red-600 group-hover:text-black transition-colors text-white"><iconify-icon icon="solar:ruler-angular-bold-duotone" width="22"></iconify-icon></div>
+                    <h4 class="text-lg font-display text-white uppercase tracking-tight mb-2">Dobras Cutâneas</h4>
+                    <p class="text-xs text-zinc-500 leading-relaxed mb-6">Percentual de gordura subcutânea e composição corporal precisa.</p>
+                    <span class="text-3xl font-display text-white">R$40</span>
+                </div>
+                <div class="flashlight-card p-8 rounded-2xl border border-neutral-800 bg-black transition-all duration-300 group hover:border-red-600/50 hover:shadow-[0_0_30px_rgba(220,38,38,0.08)] sys-reveal sys-delay-300" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-12 h-12 rounded-full border border-neutral-800 bg-neutral-900 flex items-center justify-center mb-6 group-hover:bg-red-600 group-hover:border-red-600 group-hover:text-black transition-colors text-white"><iconify-icon icon="solar:body-bold-duotone" width="22"></iconify-icon></div>
+                    <h4 class="text-lg font-display text-white uppercase tracking-tight mb-2">Postural</h4>
+                    <p class="text-xs text-zinc-500 leading-relaxed mb-6">Desvios posturais, desequilíbrio muscular e mobilidade articular.</p>
+                    <span class="text-3xl font-display text-white">R$60</span>
+                </div>
+                <div class="flashlight-card p-8 rounded-2xl border border-red-600/20 bg-red-600/[0.03] transition-all duration-300 group hover:border-red-600/50 hover:shadow-[0_0_30px_rgba(220,38,38,0.08)] sys-reveal sys-delay-400" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-12 h-12 rounded-full border border-red-600/30 bg-red-600/10 flex items-center justify-center mb-6 text-red-500"><iconify-icon icon="solar:clipboard-check-bold-duotone" width="22"></iconify-icon></div>
+                    <h4 class="text-lg font-display text-white uppercase tracking-tight mb-2">Completa</h4>
+                    <p class="text-xs text-zinc-500 leading-relaxed mb-6">Bio + Dobras + Postural. Tudo em uma única sessão.</p>
+                    <span class="text-3xl font-display text-white">R$120</span>
+                </div>
+                <div class="flashlight-card p-8 rounded-2xl border border-red-600/20 bg-red-600/[0.03] transition-all duration-300 group hover:border-red-600/50 hover:shadow-[0_0_30px_rgba(220,38,38,0.08)] sys-reveal sys-delay-500" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-12 h-12 rounded-full border border-red-600/30 bg-red-600/10 flex items-center justify-center mb-6 text-red-500"><iconify-icon icon="solar:refresh-circle-bold-duotone" width="22"></iconify-icon></div>
+                    <h4 class="text-lg font-display text-white uppercase tracking-tight mb-2">Com Retorno</h4>
+                    <p class="text-xs text-zinc-500 leading-relaxed mb-6">Completa + retorno para acompanhar evolução e ajuste de treino.</p>
+                    <span class="text-3xl font-display text-white">R$200</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         4. PERSONAIS / ACOMPANHAMENTO
+         ============================================ -->
+    <section class="relative z-20 bg-neutral-950 border-y border-neutral-800/50 py-24 px-6" id="personais">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 sys-reveal">
+                <span class="text-[10px] font-mono text-red-600 uppercase tracking-[0.4em] mb-3 block">// Ninguém treina sozinho aqui</span>
+                <h2 class="text-5xl md:text-6xl font-display text-white tracking-wide uppercase mb-4">Orientação Profissional</h2>
+                <p class="text-sm text-zinc-500 max-w-lg mx-auto">Cada repetição corrigida. Cada série com propósito. Profissionais que acompanham sua evolução de perto.</p>
+                <div class="w-14 h-[2px] bg-red-600 mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="rounded-2xl border border-neutral-800 bg-black overflow-hidden transition-all duration-300 hover:border-zinc-600 hover:-translate-y-1 hover:shadow-xl group sys-reveal sys-delay-100">
+                    <div class="h-72 bg-neutral-900 border-b border-neutral-800 relative overflow-hidden">
+                        <img src="assets/images/team/rafael-mendes.png" alt="Personal Trainer Alpha Fitness" class="w-full h-full object-cover object-top grayscale-[30%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-display text-white uppercase tracking-tight mb-1">Rafael Mendes</h4>
+                        <div class="text-[10px] font-mono text-red-500 uppercase tracking-[0.2em] mb-3">CREF 045832-G/SP</div>
+                        <p class="text-xs text-zinc-500 leading-relaxed">Especialista em funcional e corrida. Transforma iniciantes em atletas com treinos que respeitam o corpo e desafiam a mente.</p>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-neutral-800 bg-black overflow-hidden transition-all duration-300 hover:border-zinc-600 hover:-translate-y-1 hover:shadow-xl group sys-reveal sys-delay-200">
+                    <div class="h-72 bg-neutral-900 border-b border-neutral-800 relative overflow-hidden">
+                        <img src="assets/images/team/thiago-santos.png" alt="Personal Trainer Alpha Fitness" class="w-full h-full object-cover object-top grayscale-[30%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-display text-white uppercase tracking-tight mb-1">Thiago Santos</h4>
+                        <div class="text-[10px] font-mono text-red-500 uppercase tracking-[0.2em] mb-3">CREF 091247-G/SP</div>
+                        <p class="text-xs text-zinc-500 leading-relaxed">10 anos de musculação competitiva. Foco em hipertrofia e força bruta. Se você quer resultado pesado, é com ele.</p>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-neutral-800 bg-black overflow-hidden transition-all duration-300 hover:border-zinc-600 hover:-translate-y-1 hover:shadow-xl group sys-reveal sys-delay-300">
+                    <div class="h-72 bg-neutral-900 border-b border-neutral-800 relative overflow-hidden">
+                        <img src="assets/images/team/camila-rocha.png" alt="Personal Trainer Alpha Fitness" class="w-full h-full object-cover object-top grayscale-[30%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-display text-white uppercase tracking-tight mb-1">Camila Rocha</h4>
+                        <div class="text-[10px] font-mono text-red-500 uppercase tracking-[0.2em] mb-3">CREF 078513-G/SP</div>
+                        <p class="text-xs text-zinc-500 leading-relaxed">Pós-graduada em fisiologia do exercício. Referência em emagrecimento, postura e condicionamento feminino.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sys-reveal sys-delay-400">
+                <div class="flex items-center gap-3 p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/50"><iconify-icon icon="solar:target-bold-duotone" class="text-red-500 text-lg flex-shrink-0"></iconify-icon><span class="text-xs text-zinc-400">Treino individual</span></div>
+                <div class="flex items-center gap-3 p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/50"><iconify-icon icon="solar:document-text-bold-duotone" class="text-red-500 text-lg flex-shrink-0"></iconify-icon><span class="text-xs text-zinc-400">Planilha sob medida</span></div>
+                <div class="flex items-center gap-3 p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/50"><iconify-icon icon="solar:check-read-bold-duotone" class="text-red-500 text-lg flex-shrink-0"></iconify-icon><span class="text-xs text-zinc-400">Correção de movimento</span></div>
+                <div class="flex items-center gap-3 p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/50"><iconify-icon icon="solar:fire-bold-duotone" class="text-red-500 text-lg flex-shrink-0"></iconify-icon><span class="text-xs text-zinc-400">Emagrecimento</span></div>
+                <div class="flex items-center gap-3 p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/50"><iconify-icon icon="solar:dumbbell-large-bold-duotone" class="text-red-500 text-lg flex-shrink-0"></iconify-icon><span class="text-xs text-zinc-400">Hipertrofia</span></div>
+                <div class="flex items-center gap-3 p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/50"><iconify-icon icon="solar:heart-pulse-bold-duotone" class="text-red-500 text-lg flex-shrink-0"></iconify-icon><span class="text-xs text-zinc-400">Condicionamento</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         5. AULAS COLETIVAS
+         ============================================ -->
+    <section class="relative z-20 bg-[#050505] py-24 px-6" id="aulas">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 sys-reveal">
+                <span class="text-[10px] font-mono text-red-600 uppercase tracking-[0.4em] mb-3 block">// Energia coletiva</span>
+                <h2 class="text-5xl md:text-6xl font-display text-white tracking-wide uppercase mb-4">Aulas Em Grupo</h2>
+                <p class="text-sm text-zinc-500 max-w-lg mx-auto">Ritmo, intensidade e gente que puxa junto. Escolha sua modalidade.</p>
+                <div class="w-14 h-[2px] bg-red-600 mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 sys-reveal sys-delay-100 [&>*:last-child]:col-start-1 [&>*:last-child]:col-end-3 [&>*:last-child]:mx-auto [&>*:last-child]:w-[calc(50%-0.375rem)] md:[&>*:last-child]:col-start-auto md:[&>*:last-child]:col-end-auto md:[&>*:last-child]:w-auto">
+                <div class="rounded-2xl border border-neutral-800 bg-black overflow-hidden hover:border-red-600/30 transition-colors">
+                    <div class="bg-red-600/[0.08] border-b border-red-600/10 p-4 text-center"><span class="font-display text-xl text-white uppercase tracking-wide">Seg</span></div>
+                    <div class="p-4 space-y-3 min-h-[160px]">
+                        <div class="p-3 bg-zinc-900/50 rounded-lg border-l-2 border-red-600"><div class="text-xs font-semibold text-white">Pilates Solo</div><div class="text-[10px] font-mono text-zinc-600">07:00h</div></div>
+                        <div class="p-3 bg-zinc-900/50 rounded-lg border-l-2 border-red-600"><div class="text-xs font-semibold text-white">Ritbox</div><div class="text-[10px] font-mono text-zinc-600">19:00h</div></div>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-neutral-800 bg-black overflow-hidden hover:border-red-600/30 transition-colors">
+                    <div class="bg-red-600/[0.08] border-b border-red-600/10 p-4 text-center"><span class="font-display text-xl text-white uppercase tracking-wide">Ter</span></div>
+                    <div class="p-4 space-y-3 min-h-[160px]">
+                        <div class="p-3 bg-zinc-900/50 rounded-lg border-l-2 border-red-600"><div class="text-xs font-semibold text-white">Fitdance</div><div class="text-[10px] font-mono text-zinc-600">08:00h</div></div>
+                        <div class="p-3 bg-zinc-900/50 rounded-lg border-l-2 border-red-600"><div class="text-xs font-semibold text-white">HIT</div><div class="text-[10px] font-mono text-zinc-600">19:00h</div></div>
+                        <div class="p-3 bg-zinc-900/50 rounded-lg border-l-2 border-red-600"><div class="text-xs font-semibold text-white">Jiu-Jitsu Nogi</div><div class="text-[10px] font-mono text-zinc-600">20:30h</div></div>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-neutral-800 bg-black overflow-hidden hover:border-red-600/30 transition-colors">
+                    <div class="bg-red-600/[0.08] border-b border-red-600/10 p-4 text-center"><span class="font-display text-xl text-white uppercase tracking-wide">Qua</span></div>
+                    <div class="p-4 space-y-3 min-h-[160px]">
+                        <div class="p-3 bg-zinc-900/50 rounded-lg border-l-2 border-red-600"><div class="text-xs font-semibold text-white">Ritbox</div><div class="text-[10px] font-mono text-zinc-600">08:00h</div></div>
+                        <div class="p-3 bg-zinc-900/50 rounded-lg border-l-2 border-red-600"><div class="text-xs font-semibold text-white">Step</div><div class="text-[10px] font-mono text-zinc-600">19:00h</div></div>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-neutral-800 bg-black overflow-hidden hover:border-red-600/30 transition-colors">
+                    <div class="bg-red-600/[0.08] border-b border-red-600/10 p-4 text-center"><span class="font-display text-xl text-white uppercase tracking-wide">Qui</span></div>
+                    <div class="p-4 space-y-3 min-h-[160px]">
+                        <div class="p-3 bg-zinc-900/50 rounded-lg border-l-2 border-red-600"><div class="text-xs font-semibold text-white">Fitdance</div><div class="text-[10px] font-mono text-zinc-600">19:30h</div></div>
+                        <div class="p-3 bg-zinc-900/50 rounded-lg border-l-2 border-red-600"><div class="text-xs font-semibold text-white">Jiu-Jitsu Nogi</div><div class="text-[10px] font-mono text-zinc-600">20:30h</div></div>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-neutral-800 bg-black overflow-hidden hover:border-red-600/30 transition-colors">
+                    <div class="bg-red-600/[0.08] border-b border-red-600/10 p-4 text-center"><span class="font-display text-xl text-white uppercase tracking-wide">Sex</span></div>
+                    <div class="p-4 space-y-3 min-h-[160px]">
+                        <div class="p-3 bg-zinc-900/50 rounded-lg border-l-2 border-red-600"><div class="text-xs font-semibold text-white">Pilates Solo</div><div class="text-[10px] font-mono text-zinc-600">07:00h</div></div>
+                        <div class="p-3 bg-zinc-900/50 rounded-lg border-l-2 border-red-600"><div class="text-xs font-semibold text-white">Ritbox</div><div class="text-[10px] font-mono text-zinc-600">19:00h</div></div>
+                        <div class="p-3 bg-zinc-900/50 rounded-lg border-l-2 border-red-600"><div class="text-xs font-semibold text-white">HIT</div><div class="text-[10px] font-mono text-zinc-600">20:00h</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 p-4 rounded-xl bg-zinc-900/30 border border-zinc-800/50 sys-reveal sys-delay-200">
+                <p class="text-[11px] text-zinc-600 font-mono leading-relaxed"><iconify-icon icon="solar:info-circle-bold" class="text-red-600 align-middle mr-2"></iconify-icon>Grade sujeita a ajustes conforme demanda. Novas aulas sendo adicionadas gradualmente.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         6. DIFERENCIAIS
+         ============================================ -->
+    <section class="relative z-20 bg-neutral-950 border-y border-neutral-800/50 py-24 px-6" id="diferenciais">
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-red-600/[0.02] blur-[100px] rounded-full pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16 sys-reveal">
+                <span class="text-[10px] font-mono text-red-600 uppercase tracking-[0.4em] mb-3 block">// O que nos separa do resto</span>
+                <h2 class="text-5xl md:text-6xl font-display text-white tracking-wide uppercase mb-4">Por Que a Alpha</h2>
+                <p class="text-sm text-zinc-500 max-w-lg mx-auto">Não é academia genérica. É ambiente de resultado.</p>
+                <div class="w-14 h-[2px] bg-red-600 mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="flashlight-card p-6 rounded-2xl border border-neutral-800 bg-black flex items-start gap-4 transition-all duration-300 hover:border-red-600/30 hover:bg-red-600/[0.02] group sys-reveal sys-delay-100" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-11 h-11 rounded-xl bg-red-600/[0.06] border border-red-600/12 flex items-center justify-center flex-shrink-0"><iconify-icon icon="solar:fire-bold-duotone" class="text-red-500 text-lg"></iconify-icon></div>
+                    <div><h4 class="text-base font-display text-white uppercase tracking-tight mb-1">Ambiente Motivador</h4><p class="text-[11px] text-zinc-500 leading-relaxed">Energia que você sente ao cruzar a porta.</p></div>
+                </div>
+                <div class="flashlight-card p-6 rounded-2xl border border-neutral-800 bg-black flex items-start gap-4 transition-all duration-300 hover:border-red-600/30 hover:bg-red-600/[0.02] group sys-reveal sys-delay-200" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-11 h-11 rounded-xl bg-red-600/[0.06] border border-red-600/12 flex items-center justify-center flex-shrink-0"><iconify-icon icon="solar:buildings-bold-duotone" class="text-red-500 text-lg"></iconify-icon></div>
+                    <div><h4 class="text-base font-display text-white uppercase tracking-tight mb-1">Estrutura Completa</h4><p class="text-[11px] text-zinc-500 leading-relaxed">Espaço amplo, equipado e pensado pra performance.</p></div>
+                </div>
+                <div class="flashlight-card p-6 rounded-2xl border border-neutral-800 bg-black flex items-start gap-4 transition-all duration-300 hover:border-red-600/30 hover:bg-red-600/[0.02] group sys-reveal sys-delay-300" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-11 h-11 rounded-xl bg-red-600/[0.06] border border-red-600/12 flex items-center justify-center flex-shrink-0"><iconify-icon icon="solar:dumbbell-large-bold-duotone" class="text-red-500 text-lg"></iconify-icon></div>
+                    <div><h4 class="text-base font-display text-white uppercase tracking-tight mb-1">Equipamentos Top</h4><p class="text-[11px] text-zinc-500 leading-relaxed">Máquinas que aguentam quem treina pesado.</p></div>
+                </div>
+                <div class="flashlight-card p-6 rounded-2xl border border-neutral-800 bg-black flex items-start gap-4 transition-all duration-300 hover:border-red-600/30 hover:bg-red-600/[0.02] group sys-reveal sys-delay-400" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-11 h-11 rounded-xl bg-red-600/[0.06] border border-red-600/12 flex items-center justify-center flex-shrink-0"><iconify-icon icon="solar:user-check-bold-duotone" class="text-red-500 text-lg"></iconify-icon></div>
+                    <div><h4 class="text-base font-display text-white uppercase tracking-tight mb-1">Profissionais</h4><p class="text-[11px] text-zinc-500 leading-relaxed">Correção, orientação e acompanhamento real.</p></div>
+                </div>
+                <div class="flashlight-card p-6 rounded-2xl border border-neutral-800 bg-black flex items-start gap-4 transition-all duration-300 hover:border-red-600/30 hover:bg-red-600/[0.02] group sys-reveal sys-delay-500" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-11 h-11 rounded-xl bg-red-600/[0.06] border border-red-600/12 flex items-center justify-center flex-shrink-0"><iconify-icon icon="solar:users-group-rounded-bold-duotone" class="text-red-500 text-lg"></iconify-icon></div>
+                    <div><h4 class="text-base font-display text-white uppercase tracking-tight mb-1">Aulas Coletivas</h4><p class="text-[11px] text-zinc-500 leading-relaxed">Do ritmo ao combate. Tem modalidade pra todo perfil.</p></div>
+                </div>
+                <div class="flashlight-card p-6 rounded-2xl border border-neutral-800 bg-black flex items-start gap-4 transition-all duration-300 hover:border-red-600/30 hover:bg-red-600/[0.02] group sys-reveal sys-delay-600" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-11 h-11 rounded-xl bg-red-600/[0.06] border border-red-600/12 flex items-center justify-center flex-shrink-0"><iconify-icon icon="solar:clipboard-check-bold-duotone" class="text-red-500 text-lg"></iconify-icon></div>
+                    <div><h4 class="text-base font-display text-white uppercase tracking-tight mb-1">Avaliação Física</h4><p class="text-[11px] text-zinc-500 leading-relaxed">Dados concretos pra decisões inteligentes.</p></div>
+                </div>
+                <div class="flashlight-card p-6 rounded-2xl border border-neutral-800 bg-black flex items-start gap-4 transition-all duration-300 hover:border-red-600/30 hover:bg-red-600/[0.02] group sys-reveal sys-delay-700" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-11 h-11 rounded-xl bg-red-600/[0.06] border border-red-600/12 flex items-center justify-center flex-shrink-0"><iconify-icon icon="solar:tag-price-bold-duotone" class="text-red-500 text-lg"></iconify-icon></div>
+                    <div><h4 class="text-base font-display text-white uppercase tracking-tight mb-1">Planos Flexíveis</h4><p class="text-[11px] text-zinc-500 leading-relaxed">Do mensal ao anual. Você escolhe o que cabe.</p></div>
+                </div>
+                <div class="flashlight-card p-6 rounded-2xl border border-neutral-800 bg-black flex items-start gap-4 transition-all duration-300 hover:border-red-600/30 hover:bg-red-600/[0.02] group sys-reveal sys-delay-700" onmousemove="updateFlashlight(event, this)">
+                    <div class="w-11 h-11 rounded-xl bg-red-600/[0.06] border border-red-600/12 flex items-center justify-center flex-shrink-0"><iconify-icon icon="solar:hand-heart-bold-duotone" class="text-red-500 text-lg"></iconify-icon></div>
+                    <div><h4 class="text-base font-display text-white uppercase tracking-tight mb-1">Atendimento Humano</h4><p class="text-[11px] text-zinc-500 leading-relaxed">Aqui você é nome, não número.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         7. CTA FINAL
+         ============================================ -->
+    <section class="relative z-20 py-32 px-6 text-center overflow-hidden" id="cta-final" style="background: linear-gradient(180deg, #050505 0%, rgba(220,38,38,0.06) 50%, #050505 100%);">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-red-600/[0.06] rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-8 left-8 w-4 h-4 border-l border-t border-zinc-700"></div>
+        <div class="absolute bottom-8 right-8 w-4 h-4 border-r border-b border-zinc-700"></div>
+
+        <div class="relative z-10 max-w-2xl mx-auto sys-reveal">
+            <span class="text-[10px] font-mono text-red-600 uppercase tracking-[0.4em] mb-4 block">// Chega de pensar sobre isso</span>
+            <h2 class="text-6xl md:text-8xl font-display text-white uppercase leading-[0.85] tracking-tight mb-6">A Mudança<br>Não Espera<br>Você Decidir</h2>
+            <p class="text-sm text-zinc-500 max-w-md mx-auto mb-10 leading-relaxed">Agende sua aula grátis ou feche seu plano agora. A estrutura tá pronta. Falta só você.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                <a href="https://wa.me/5511993135912?text=Olá!%20Quero%20agendar%20minha%20aula%20experimental!" class="inline-flex items-center gap-2 px-8 py-4 bg-[#25d366] text-white text-sm font-semibold rounded-lg hover:shadow-[0_0_30px_rgba(37,211,102,0.3)] hover:-translate-y-0.5 transition-all uppercase tracking-wider">
+                    <iconify-icon icon="mdi:whatsapp" width="20"></iconify-icon>
+                    Agendar Aula Grátis
+                </a>
+                <a href="https://wa.me/5511993135912?text=Olá!%20Quero%20fazer%20minha%20matrícula!" class="group relative px-10 py-4 overflow-hidden border border-white/10">
+                    <div class="absolute inset-0 bg-red-600 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                    <span class="relative z-10 text-xs font-semibold uppercase tracking-[0.3em] group-hover:text-white transition-colors flex items-center gap-2">
+                        Fazer Matrícula
+                        <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+                    </span>
+                </a>
+            </div>
+            <div class="flex items-center justify-center gap-3 text-2xl font-display text-white tracking-wide">
+                <iconify-icon icon="solar:phone-bold-duotone" class="text-red-500"></iconify-icon>
+                (11) 99313-5912
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         8. RODAPÉ
+         ============================================ -->
+    <footer class="relative z-20 pt-16 pb-8 px-6 border-t bg-black border-neutral-800">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
+                <div class="col-span-2 md:col-span-1">
+                    <h3 class="text-xl font-display text-white uppercase tracking-wide mb-4">Alpha Fitness</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed mb-6">Estrutura premium no seu bairro. Treino sério, resultado real.</p>
+                    <div class="flex gap-3">
+                        <a href="https://www.instagram.com/alpha.a.fitness/" target="_blank" rel="noopener" class="w-10 h-10 rounded-full border border-neutral-800 bg-neutral-900 flex items-center justify-center text-zinc-500 hover:text-red-500 hover:border-red-600 transition-colors"><iconify-icon icon="mdi:instagram" width="18"></iconify-icon></a>
+                        <a href="https://wa.me/5511993135912" target="_blank" rel="noopener" class="w-10 h-10 rounded-full border border-neutral-800 bg-neutral-900 flex items-center justify-center text-zinc-500 hover:text-red-500 hover:border-red-600 transition-colors"><iconify-icon icon="mdi:whatsapp" width="18"></iconify-icon></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-6">Navegação</h4>
+                    <ul class="space-y-3 text-sm text-zinc-500">
+                        <li><a class="hover:text-red-500 transition-colors" href="#planos">Planos</a></li>
+                        <li><a class="hover:text-red-500 transition-colors" href="#experimental">Aula Experimental</a></li>
+                        <li><a class="hover:text-red-500 transition-colors" href="#avaliacao">Avaliação Física</a></li>
+                        <li><a class="hover:text-red-500 transition-colors" href="#aulas">Aulas Coletivas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-6">Serviços</h4>
+                    <ul class="space-y-3 text-sm text-zinc-500">
+                        <li><a class="hover:text-red-500 transition-colors" href="#personais">Personal Trainer</a></li>
+                        <li><a class="hover:text-red-500 transition-colors" href="#avaliacao">Bioimpedância</a></li>
+                        <li><a class="hover:text-red-500 transition-colors" href="#diferenciais">Diferenciais</a></li>
+                        <li><a class="hover:text-red-500 transition-colors" href="#planos">Plano Kids</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-6">Contato</h4>
+                    <ul class="space-y-3 text-sm text-zinc-500">
+                        <li><a class="hover:text-red-500 transition-colors" href="https://wa.me/5511993135912">(11) 99313-5912</a></li>
+                        <li><a class="hover:text-red-500 transition-colors" href="https://www.instagram.com/alpha.a.fitness/" target="_blank">@alpha.a.fitness</a></li>
+                    </ul>
+                    <div class="mt-6 pt-4 border-t border-neutral-800/50">
+                        <h4 class="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-3">Endereço</h4>
+                        <p class="text-xs text-zinc-600 leading-relaxed">R. Domingos Fernandes Nobre, 203<br>Vila Itaim, São Paulo - SP<br>08111-050</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google Maps -->
+            <div class="mt-12 rounded-2xl overflow-hidden border border-neutral-800 sys-reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3659.5!2d-46.4547!3d-23.5247!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce66b0b0b0b0b1%3A0x0!2sR.+Domingos+Fernandes+Nobre%2C+203+-+Vila+Itaim%2C+S%C3%A3o+Paulo+-+SP%2C+08111-050!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" width="100%" height="300" style="border:0;filter:grayscale(80%) invert(92%) contrast(83%) brightness(80%);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="pt-8 mt-8 border-t border-neutral-800 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-[11px] text-zinc-700 font-mono">&copy; 2026 Alpha Academia Fitness. Todos os direitos reservados.</p>
+                <p class="text-[11px] text-zinc-700 font-mono">Disciplina entrega o que motivação promete.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a class="fixed bottom-6 right-6 w-14 h-14 rounded-full shadow-2xl shadow-red-600/20 hover:-translate-y-1 transition-all z-50 flex items-center justify-center bg-[#25d366] text-white group" href="https://wa.me/5511993135912" target="_blank" rel="noopener">
+        <iconify-icon icon="mdi:whatsapp" width="24" class="group-hover:scale-110 transition-transform"></iconify-icon>
+    </a>
+
+    <!-- Load the video sequence data -->
+    <script src="assets/js/frames.js"></script>
+
+    <!-- ============================================
+         SCRIPTS — GSAP + ScrollTrigger + Lenis
+         ============================================ -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        /* =================================================
+           LENIS SMOOTH SCROLL INITIALIZATION
+           ================================================= */
+        const lenis = new Lenis({
+            duration: 1.4,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 0.8,
+            touchMultiplier: 1.5,
+        });
 
-            /* ==========================================================
-               1. LENIS SMOOTH SCROLL
-               ========================================================== */
-            const lenis = new Lenis({
-                duration: 1.4,
-                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                orientation: 'vertical',
-                gestureOrientation: 'vertical',
-                smoothWheel: true,
-                wheelMultiplier: 0.9,
-                touchMultiplier: 1.5,
-            });
+        // Connect Lenis to GSAP ScrollTrigger
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
 
-            // Sync Lenis with GSAP ticker
-            lenis.on('scroll', ScrollTrigger.update);
-            gsap.ticker.add((time) => { lenis.raf(time * 1000); });
-            gsap.ticker.lagSmoothing(0);
+        /* =================================================
+           STATIC JSON SEQUENCE CONSUMER (CORS-SAFE)
+           ================================================= */
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        const heroWrapper = document.getElementById('hero-wrapper');
+        const progressFill = document.getElementById('video-progress-fill');
+        const progressContainer = document.getElementById('video-progress');
 
-            /* ==========================================================
-               2. SCROLL-DRIVEN VIDEO — Optimized Lerp & Memory Blob
-               Instead of setting video.currentTime directly on every
-               scroll event (which causes expensive seeks and stutter),
-               we use a requestAnimationFrame loop that smoothly
-               interpolates (lerps) toward the target time.
-               Additionally, we load the video into a Blob URL to 
-               keep it in RAM, drastically reducing decode lag.
-               ========================================================== */
-            const video = document.getElementById('heroVideo');
-            const scrollContainer = document.getElementById('scrollContainer');
+        const proxy = { frame: 0 };
+        const parsedImages = [];
+        let totalLoaded = 0;
 
-            // Lerp state
-            let targetTime = 0;
-            let smoothTime = 0;
-            let videoDuration = 0;
-            let videoReady = false;
-            let lastVideoUpdate = 0;
-            const LERP_SPEED = 0.07; // smoother approach
-            const FPS_THROTTLE = 1000 / 30; // Max 30 updates per sec to save decoder
+        function checkFramesFile() {
+            if (typeof VIDEO_FRAMES === 'undefined' || !VIDEO_FRAMES.length) {
+                // Show polite warning UI if frames.js is missing
+                const warning = document.createElement('div');
+                warning.style.cssText = "position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #050505; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center; padding: 20px;";
+                warning.innerHTML = `
+                    <h2 style="color: #ff5252; margin-bottom: 10px;">Missing assets/js/frames.js</h2>
+                    <p style="color: #ccc; max-width: 400px; line-height: 1.5;">To enable the cinematic scroll, please run the <b>extract_frames.html</b> tool first to generate the sequence file, and move it to the <b>assets</b> folder.</p>
+                `;
+                document.getElementById('hero-sticky').appendChild(warning);
+                return;
+            }
 
-            // --- Pre-load video into Memory (Blob) for fast seeking ---
-            fetch(video.src)
-                .then(response => response.blob())
-                .then(blob => {
-                    const blobUrl = URL.createObjectURL(blob);
-                    video.src = blobUrl;
-                })
-                .catch(err => console.log("Blob fetch failed, using direct src", err));
+            // frames.js loaded directly from memory!
+            const totalFrames = VIDEO_FRAMES.length - 1;
+            
+            // Rehydrate Base64 strings into actual Image objects for lightning-fast canvas rendering
+            for (let i = 0; i < VIDEO_FRAMES.length; i++) {
+                const img = new Image();
+                img.src = VIDEO_FRAMES[i];
+                
+                // When first image loads, size the canvas and draw it immediately
+                if (i === 0) {
+                    img.onload = () => {
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        
+                        // Start animations since visually ready
+                        initSequenceScroll(totalFrames);
+                        initHeroAnimations();
+                    };
+                }
+                parsedImages.push(img);
+            }
+        }
 
-            // --- Smooth render loop ---
-            function videoLerpLoop(time) {
-                if (videoReady) {
-                    const diff = targetTime - smoothTime;
-                    // Only update if difference is meaningful
-                    if (Math.abs(diff) > 0.005) {
-                        smoothTime += diff * LERP_SPEED;
-                        // Throttle the expensive .currentTime assignment
-                        if (time - lastVideoUpdate > FPS_THROTTLE) {
-                            video.currentTime = smoothTime;
-                            lastVideoUpdate = time;
-                        }
+        function initSequenceScroll(totalFrames) {
+            ScrollTrigger.create({
+                trigger: heroWrapper,
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 0.1, // Near instant mapping for frames
+                onUpdate: (self) => {
+                    const progress = self.progress;
+                    
+                    gsap.to(proxy, {
+                        frame: progress * totalFrames,
+                        duration: 0.2, // Tiny smooth catchup
+                        ease: 'power1.out',
+                        overwrite: 'auto'
+                    });
+
+                    if (progressFill) progressFill.style.height = `${progress * 100}%`;
+                    if (progress > 0.01 && progress < 0.99) {
+                        progressContainer.classList.add('visible');
+                    } else {
+                        progressContainer.classList.remove('visible');
                     }
                 }
-                requestAnimationFrame(videoLerpLoop);
+            });
+
+            // Lean render loop
+            gsap.ticker.add(() => {
+                const currentIdx = Math.round(proxy.frame);
+                const img = parsedImages[Math.min(currentIdx, totalFrames)];
+                if (img && img.complete) {
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                }
+            });
+        }
+
+        // Initialize immediately
+        checkFramesFile();
+
+        /* =================================================
+           HERO CONTENT ANIMATIONS (GSAP)
+           ================================================= */
+        function initHeroAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const tl = gsap.timeline({
+                defaults: {
+                    ease: 'power4.out',
+                    duration: 1.2,
+                }
+            });
+
+            // Set initial states — blur + fade + offset
+            gsap.set('#hero-badge', { opacity: 0, y: 20, filter: 'blur(10px)' });
+            gsap.set('#hero-subtitle', { opacity: 0, y: 20, filter: 'blur(10px)' });
+            gsap.set('#hero-cta', { opacity: 0, y: 20, filter: 'blur(8px)' });
+            gsap.set('#hero-side', { opacity: 0, x: 30, filter: 'blur(8px)' });
+            gsap.set('#scroll-indicator', { opacity: 0, filter: 'blur(4px)' });
+            gsap.set('.hero-headline .line-inner', { filter: 'blur(12px)' });
+
+            // Stagger the line reveals with blur-in
+            tl.to('.hero-headline .line-inner', {
+                y: 0,
+                filter: 'blur(0px)',
+                duration: 1.4,
+                stagger: 0.12,
+                ease: 'power4.out',
+                delay: 0.3,
+            })
+            // Badge blur-in + fade-in
+            .to('#hero-badge', {
+                opacity: 1,
+                y: 0,
+                filter: 'blur(0px)',
+                duration: 0.8,
+                ease: 'power4.out',
+            }, '-=1.0')
+            // Subtitle blur-in
+            .to('#hero-subtitle', {
+                opacity: 1,
+                y: 0,
+                filter: 'blur(0px)',
+                duration: 0.8,
+                ease: 'power4.out',
+            }, '-=0.7')
+            // CTA group blur-in
+            .to('#hero-cta', {
+                opacity: 1,
+                y: 0,
+                filter: 'blur(0px)',
+                duration: 0.8,
+                ease: 'power4.out',
+            }, '-=0.6')
+            // Side stats blur-in
+            .to('#hero-side', {
+                opacity: 1,
+                x: 0,
+                filter: 'blur(0px)',
+                duration: 0.8,
+                ease: 'power4.out',
+            }, '-=0.6')
+            // Scroll indicator
+            .to('#scroll-indicator', {
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 0.6,
+            }, '-=0.4')
+            // Ambient lights
+            .to('.hero-light-accent', {
+                opacity: 1,
+                duration: 1.5,
+                stagger: 0.2,
+            }, '-=1.0');
+
+            // Parallax fade-out + blur-out on scroll (all hero elements)
+            // Uses 80% of hero scroll distance so elements fade slowly and gracefully
+            ScrollTrigger.create({
+                trigger: heroWrapper,
+                start: 'top top',
+                end: '80% top',
+                scrub: 0.6,
+                onUpdate: (self) => {
+                    const p = self.progress;
+
+                    // Scroll indicator — disappears first but still gentle
+                    gsap.set('#scroll-indicator', {
+                        opacity: Math.max(0, 1 - p * 1.8),
+                        filter: `blur(${p * 6}px)`,
+                    });
+
+                    // Badge — gentle fade with soft parallax
+                    gsap.set('#hero-badge', {
+                        opacity: Math.max(0, 1 - p * 1.2),
+                        y: p * -25,
+                        filter: `blur(${Math.min(p * 1.2, 1) * 6}px)`,
+                    });
+
+                    // Headline — slow parallax up, gradual blur
+                    gsap.set('#hero-headline', {
+                        opacity: Math.max(0, 1 - p * 0.9),
+                        y: p * -40,
+                        filter: `blur(${Math.min(p * 0.9, 1) * 8}px)`,
+                    });
+
+                    // Subtitle — smooth and slow
+                    gsap.set('#hero-subtitle', {
+                        opacity: Math.max(0, 1 - p * 1.0),
+                        y: p * -30,
+                        filter: `blur(${Math.min(p * 1.0, 1) * 6}px)`,
+                    });
+
+                    // CTA buttons — stays visible longer
+                    gsap.set('#hero-cta', {
+                        opacity: Math.max(0, 1 - p * 1.0),
+                        y: p * -25,
+                        filter: `blur(${Math.min(p * 1.0, 1) * 6}px)`,
+                    });
+
+                    // Stats block — matches headline timing
+                    gsap.set('#hero-side', {
+                        opacity: Math.max(0, 1 - p * 0.9),
+                        y: p * -30,
+                        filter: `blur(${Math.min(p * 0.9, 1) * 7}px)`,
+                    });
+                }
+            });
+
+            // After hero content — blur-in reveal on scroll
+            ScrollTrigger.create({
+                trigger: '.after-hero',
+                start: 'top 80%',
+                end: 'top 40%',
+                scrub: true,
+                onUpdate: (self) => {
+                    const p = self.progress;
+                    gsap.set('#after-hero-content', {
+                        opacity: p,
+                        y: 40 * (1 - p),
+                        filter: `blur(${(1 - p) * 10}px)`,
+                    });
+                }
+            });
+        }
+
+        /* =================================================
+           NAVBAR SCROLL STATE
+           ================================================= */
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        lenis.on('scroll', ({ scroll }) => {
+            if (scroll > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
             }
-            requestAnimationFrame(videoLerpLoop);
+            lastScroll = scroll;
+        });
 
-            // --- Setup once metadata loads ---
-            function setupVideoScrub() {
-                videoDuration = video.duration || 10;
-                videoReady = true;
-                video.currentTime = 0;
-                smoothTime = 0;
-                targetTime = 0;
+        /* =================================================
+           PERFORMANCE: Pause grain animation when not visible
+           ================================================= */
+        const grainEl = document.querySelector('.hero-grain');
 
-                ScrollTrigger.create({
-                    trigger: scrollContainer,
-                    start: 'top top',
-                    end: 'bottom bottom',
-                    scrub: 0,
-                    onUpdate: (self) => {
-                        targetTime = self.progress * videoDuration;
-                    }
+        const grainObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    grainEl.style.animationPlayState = 'running';
+                } else {
+                    grainEl.style.animationPlayState = 'paused';
+                }
+            });
+        }, { threshold: 0 });
+
+        if (grainEl) grainObserver.observe(grainEl.parentElement);
+
+        /* =================================================
+           LIGHTBOX
+           ================================================= */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const src = item.querySelector('img').src;
+                lightboxImg.src = src;
+                lightbox.classList.add('active');
+                lenis.stop();
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            lenis.start();
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+        });
+
+        /* =================================================
+           GALLERY SCROLL REVEAL (blur-in)
+           ================================================= */
+        gsap.set('.gallery-section-header', { opacity: 0, y: 30, filter: 'blur(10px)' });
+
+        ScrollTrigger.create({
+            trigger: '.gallery-section',
+            start: 'top 80%',
+            end: 'top 50%',
+            scrub: true,
+            onUpdate: (self) => {
+                const p = self.progress;
+                gsap.set('.gallery-section-header', {
+                    opacity: p,
+                    y: 30 * (1 - p),
+                    filter: `blur(${(1 - p) * 10}px)`,
                 });
             }
-
-            if (video.readyState >= 1) {
-                setupVideoScrub();
-            } else {
-                video.addEventListener('loadedmetadata', setupVideoScrub, { once: true });
-            }
-
-            /* ==========================================================
-               3. INTRO ANIMATIONS — Cinematic entrance
-               ========================================================== */
-            const tl = gsap.timeline({ delay: 0.3 });
-
-            // Header slides in
-            tl.to('#siteHeader', {
-                y: 0,
-                opacity: 1,
-                duration: 0.8,
-                ease: 'power3.out'
-            });
-
-            // Badge fades in
-            tl.to('#heroBadge', {
-                opacity: 1,
-                y: 0,
-                duration: 0.7,
-                ease: 'power2.out'
-            }, '-=0.4');
-
-            // Headline lines reveal (staggered)
-            tl.to('#heroHeadline .line-inner', {
-                y: '0%',
-                duration: 1,
-                ease: 'power4.out',
-                stagger: 0.12
-            }, '-=0.5');
-
-            // Subtitle
-            tl.to('#heroSub', {
-                opacity: 1,
-                y: 0,
-                duration: 0.8,
-                ease: 'power2.out'
-            }, '-=0.5');
-
-            // CTA
-            tl.to('#heroCTA', {
-                opacity: 1,
-                y: 0,
-                duration: 0.7,
-                ease: 'power2.out'
-            }, '-=0.5');
-
-            // Glass panels (staggered from right)
-            tl.to('.glass-panel', {
-                opacity: 1,
-                y: 0,
-                x: 0,
-                duration: 0.8,
-                ease: 'power3.out',
-                stagger: 0.15
-            }, '-=0.6');
-
-            // Scroll indicator (last)
-            tl.to('#scrollIndicator', {
-                opacity: 1,
-                duration: 0.8,
-                ease: 'power2.out'
-            }, '-=0.3');
-
-            /* ==========================================================
-               4. SCROLL-DRIVEN CONTENT FADE-OUT
-               ========================================================== */
-            gsap.to('.hero-content', {
-                opacity: 0,
-                y: -60,
-                scale: 0.97,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: scrollContainer,
-                    start: '15% top',
-                    end: '40% top',
-                    scrub: true
-                }
-            });
-
-            gsap.to('#scrollIndicator', {
-                opacity: 0,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: scrollContainer,
-                    start: '5% top',
-                    end: '15% top',
-                    scrub: true
-                }
-            });
-
-            gsap.to('#siteHeader', {
-                opacity: 0.3,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: scrollContainer,
-                    start: '30% top',
-                    end: '50% top',
-                    scrub: true
-                }
-            });
-
-            /* ==========================================================
-               5. AFTER-HERO FADE-IN
-               ========================================================== */
-            gsap.from('.after-hero-inner', {
-                opacity: 0,
-                y: 60,
-                duration: 1,
-                ease: 'power2.out',
-                scrollTrigger: {
-                    trigger: '.after-hero',
-                    start: 'top 80%',
-                    toggleActions: 'play none none none'
-                }
-            });
-
         });
     </script>
+
+    <!-- Design System 2.0 — Animations & Effects -->
+    <script>
+    (function() {
+        // Sys-reveal IntersectionObserver
+        const sysObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('sys-active');
+                    sysObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sys-reveal').forEach(el => sysObs.observe(el));
+
+        // Also keep .anim-in for backward compat
+        const animElements = document.querySelectorAll('.anim-in');
+        const animObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    animObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        animElements.forEach(el => animObs.observe(el));
+
+        // Flashlight Card Effect
+        window.updateFlashlight = function(e, el) {
+            const rect = el.getBoundingClientRect();
+            el.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+            el.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+        };
+
+        // Custom Cursor
+        const cursor = document.getElementById('custom-cursor');
+        if (window.matchMedia("(pointer: fine)").matches && cursor) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+            });
+            const interactive = document.querySelectorAll('a, button, input, textarea, select, .group');
+            interactive.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.width = '40px';
+                    cursor.style.height = '40px';
+                    cursor.style.backgroundColor = 'transparent';
+                    cursor.style.border = '2px solid #dc2626';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.width = '14px';
+                    cursor.style.height = '14px';
+                    cursor.style.backgroundColor = '#dc2626';
+                    cursor.style.border = 'none';
+                });
+            });
+        }
+
+        // Initialize Lucide icons
+        if (window.lucide) lucide.createIcons();
+    })();
+    </script>
+
 
 </body>
 </html>
